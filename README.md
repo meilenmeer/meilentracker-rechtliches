@@ -2,7 +2,7 @@
 
 Datenschutzerklärung, Haftungsausschluss und Nutzungsbedingungen für Android und iOS.
 
-**Noch nicht veröffentlicht.** Erst nach Freigabe: Repo öffentlich stellen und GitHub Pages (Branch `main`, Ordner `/`) einschalten.
+**Entwurf, veröffentlicht über GitHub Pages.** Die Texte gelten erst ab dem kommenden Release. Vorher den Entwurfshinweis und `noindex` aus den drei Seiten entfernen.
 
 Die alten Seiten (`meilentracker-privacy-policy`, `meilentracker-disclaimer`) bleiben bis zum Release unverändert, danach leiten sie hierher weiter.
 
