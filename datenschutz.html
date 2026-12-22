@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Datenschutzerklärung</title>
+  <style>
+    /* Inter (SIL OFL 1.1) wird lokal ausgeliefert - keine Verbindung zu Google Fonts. */
+    @font-face {
+      font-family: 'Inter';
+      font-style: normal;
+      font-weight: 300 600;
+      font-display: swap;
+      src: url('fonts/inter-latin.woff2') format('woff2');
+      unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
+        U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215,
+        U+FEFF, U+FFFD;
+    }
+    @font-face {
+      font-family: 'Inter';
+      font-style: normal;
+      font-weight: 300 600;
+      font-display: swap;
+      src: url('fonts/inter-latin-ext.woff2') format('woff2');
+      unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304,
+        U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0,
+        U+2113, U+2C60-2C7F, U+A720-A7FF;
+    }
+    :root {
+      /* Markenpalette - Werte 1:1 aus app/src/main/res/values/colors.xml.
+         Keine neuen Farben, damit App und Rechtstexte nicht auseinanderlaufen. */
+      --bg:         #F5F5F7;                   /* background      */
+      --surface:    #FFFFFF;                   /* card_background */
+      --border:     #CFCFD1;                   /* divider         */
+      --accent:     #1B5CC2;                   /* accent_medium   */
+      /* accent_light (#4D85E8) traegt als Linktext auf Weiss nur 3,60:1 und
+         faellt damit unter die WCAG-Grenze von 4,5:1. Im Light-Theme deshalb
+         eine Blau-Stufe; die Hierarchie kommt ueber Groesse und Gewicht. */
+      --accent-mid: #1B5CC2;                   /* accent_medium   */
+      --text:       rgba(26, 26, 35, 0.855);   /* text_primary  #DA1A1A23 */
+      /* text_secondary traegt auf --bg nur 3,72:1 und liegt damit unter der
+         WCAG-AA-Grenze von 4,5:1 fuer Fliesstext; betroffen sind Intro,
+         Meta-Zeile und Footer. Bewusst so entschieden - siehe Kommentar im
+         Dark-Block. Nicht ohne Ruecksprache "korrigieren". */
+      --text-muted: #7E7E7F;                   /* text_secondary */
+      --tag-bg:     rgba(26, 26, 35, 0.059);   /* stats_chip_bg #0F1A1A23 */
+      --tag-text:   rgba(26, 26, 35, 0.855);   /* text_primary   */
+      --radius:     10px;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        /* Werte 1:1 aus app/src/main/res/values-night/colors.xml. */
+        --bg:         #0E203A;                 /* background      */
+        --surface:    #1F2E4A;                 /* card_background */
+        --border:     #2F3E5A;                 /* divider         */
+        /* accent_light traegt auf card_background nur 3,77:1, also unter der
+           WCAG-AA-Grenze von 4,5:1 - betrifft jede H2 und jeden Link. Bewusst
+           akzeptiert: Markentreue geht hier vor Kontrast. Ein aufgehelltes
+           Blau waere eine zweite Blau-Definition neben colors.xml, und genau
+           die soll es nicht geben. Aenderung nur nach Ruecksprache. */
+        --accent:     #4D85E8;                 /* accent_light    */
+        --accent-mid: #4D85E8;                 /* accent_light    */
+        --text:       #FFFFFF;                 /* text_primary    */
+        --text-muted: #8A9EBA;                 /* text_secondary  */
+        --tag-bg:     rgba(255, 255, 255, 0.078); /* stats_chip_bg #14FFFFFF */
+        --tag-text:   #FFFFFF;                 /* text_primary    */
+      }
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      font-size: 16px;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', sans-serif;
+      font-weight: 300;
+      line-height: 1.75;
+      padding: 2rem 1rem 4rem;
+    }
+
+    .wrapper {
+      max-width: 740px;
+      margin: 0 auto;
+    }
+
+    /* ── Header ── */
+    header {
+      padding: 3rem 0 2.5rem;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 2.5rem;
+    }
+
+    .eyebrow {
+      font-family: 'Inter', sans-serif;
+      font-weight: 600;
+      font-size: 0.72rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent-mid);
+      margin-bottom: 0.75rem;
+    }
+
+    h1 {
+      font-family: 'Inter', sans-serif;
+      font-weight: 600;
+      font-size: clamp(1.8rem, 5vw, 2.6rem);
+      line-height: 1.2;
+      color: var(--accent);
+      letter-spacing: -0.01em;
+    }
+
+    .meta {
+      margin-top: 1rem;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      display: flex;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    /* ── Intro ── */
+    .intro {
+      font-size: 1rem;
+      color: var(--text-muted);
+      margin-bottom: 2.5rem;
+      padding-left: 1rem;
+      border-left: 3px solid var(--accent-mid);
+    }
+
+    /* ── Sections ── */
+    section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.6rem 1.8rem;
+      margin-bottom: 1rem;
+      transition: border-color 0.2s ease;
+    }
+
+    section:hover {
+      border-color: var(--accent-mid);
+    }
+
+    h2 {
+      font-family: 'Inter', sans-serif;
+      font-weight: 600;
+      font-size: 1.05rem;
+      color: var(--accent);
+      margin-bottom: 0.75rem;
+    }
+
+    p {
+      font-size: 0.93rem;
+      color: var(--text);
+      line-height: 1.8;
+    }
+
+    p + p {
+      margin-top: 0.75rem;
+    }
+
+    /* ── Lists ── */
+    ul {
+      list-style: none;
+      margin-top: 0.75rem;
+    }
+
+    ul li {
+      font-size: 0.93rem;
+      color: var(--text);
+      line-height: 1.8;
+      padding-left: 1.1rem;
+      position: relative;
+      margin-bottom: 0.5rem;
+    }
+
+    ul li::before {
+      content: "–";
+      position: absolute;
+      left: 0;
+      color: var(--accent-mid);
+    }
+
+    /* ── TOC (Inhaltsübersicht) ── */
+    .toc ul {
+      margin-top: 0.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+
+    .toc ul li::before {
+      content: "→";
+      color: var(--accent-mid);
+    }
+
+    .toc a {
+      color: var(--accent-mid);
+      text-decoration: none;
+      font-size: 0.93rem;
+    }
+
+    .toc a:hover {
+      text-decoration: underline;
+    }
+
+    /* ── Links ── */
+    a {
+      color: var(--accent-mid);
+      text-decoration: underline;
+    }
+
+    a:hover {
+      color: var(--accent);
+    }
+
+    /* ── Seal / Generator credit ── */
+    .seal {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 1rem;
+    }
+
+    .seal a {
+      color: var(--text-muted);
+      font-size: 0.78rem;
+    }
+
+    /* ── Footer ── */
+    footer {
+      margin-top: 3rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border);
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      text-align: center;
+      line-height: 1.6;
+    }
+
+    /* ── Responsive ── */
+    @media (max-width: 480px) {
+      section {
+        padding: 1.2rem 1.2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrapper">
+
+    <header>
+      <p class="eyebrow">Rechtliche Hinweise</p>
+      <h1>Datenschutzerklärung</h1>
+      <div class="meta">
+        <span>Stand: 11. September 2026</span>
+        <span>Rechtsraum: Deutschland</span>
+      </div>
+    </header>
+
+    <p class="intro">
+      Mit der folgenden Datenschutzerklärung möchten wir Sie darüber aufklären, welche Arten Ihrer personenbezogenen Daten
+      (nachfolgend auch kurz als "Daten" bezeichnet) wir zu welchen Zwecken und in welchem Umfang im Rahmen der Bereitstellung
+      unserer Applikation verarbeiten. Sie gilt für die App auf beiden angebotenen Plattformen (Android und iOS)
+      sowie für die von uns bereitgestellten Websites mit den Rechtstexten zur App (Datenschutzerklärung und
+      Haftungsausschluss); plattform- und websitespezifische Abschnitte sind entsprechend gekennzeichnet.
+      <br><br>
+      Die verwendeten Begriffe sind nicht geschlechtsspezifisch.
+    </p>
+
+    <!-- Inhaltsübersicht -->
+    <section class="toc">
+      <h2>Inhaltsübersicht</h2>
+      <ul class="index">
+        <li><a href="#verantwortliche">Verantwortliche</a></li>
+        <li><a href="#m3">Kontakt</a></li>
+        <li><a href="#hosting">Bereitstellung dieser Website (GitHub Pages)</a></li>
+        <li><a href="#no_tracking">Keine Cookies, kein Tracking</a></li>
+        <li><a href="#no_usage">Lokale Datenspeicherung</a></li>
+        <li><a href="#sharing">Weitergabe durch Sie: Teilen, Anfragetext und Feedback</a></li>
+        <li><a href="#androidvitals">Google Play Console / Android Vitals (Android)</a></li>
+        <li><a href="#applediagnostics">App Store / Apple-Diagnosedaten (iOS)</a></li>
+        <li><a href="#google_backup">Google Backup (Android)</a></li>
+        <li><a href="#icloud_backup">iCloud-Backup (iOS)</a></li>
+        <li><a href="#m2427">Maßgebliche Rechtsgrundlagen</a></li>
+        <li><a href="#m10">Rechte der betroffenen Personen</a></li>
+        <li><a href="#m15">Änderung und Aktualisierung</a></li>
+        <li><a href="#ext_lin">Externe Links</a></li>
+      </ul>
+    </section>
+
+    <section id="verantwortliche">
+      <h2>Verantwortliche</h2>
+      <p>
+        Natalie Dach<br>
+        c/o MediaMinds360<br>
+        Lothringer Str. 17, 63450 Hanau<br>
+        E-Mail: <a href="mailto:meilenmeer@googlemail.com">meilenmeer@googlemail.com</a>
+      </p>
+    </section>
+
+    <section id="m3">
+      <h2>Kontakt</h2>
+      <p>Bei Fragen zur Datenschutzerklärung wenden Sie sich an die obige E-Mail-Adresse.</p>
+    </section>
+
+    <section id="hosting">
+      <h2>Bereitstellung dieser Website (GitHub Pages)</h2>
+      <p>
+        Diese Website wird von der GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA,
+        im Rahmen des Dienstes „GitHub Pages“ gehostet. Dasselbe gilt für die von uns bereitgestellte Seite
+        mit dem Haftungsausschluss zur App.
+      </p>
+      <p>
+        Beim Aufruf der Seite verarbeitet GitHub technisch notwendige Zugriffsdaten, insbesondere Ihre
+        IP-Adresse, den angeforderten Inhalt, Angaben zu Browser und Betriebssystem sowie Datum und Uhrzeit
+        des Zugriffs. GitHub nutzt diese Daten, um die Seite an Ihr Gerät auszuliefern sowie um die Sicherheit
+        und Integrität des Dienstes zu gewährleisten. Wie lange GitHub die Daten speichert, entnehmen Sie der
+        unten verlinkten Datenschutzerklärung von GitHub.
+      </p>
+      <p>
+        Wir selbst erhalten keinen Zugriff auf diese Zugriffsdaten und keine Besucherstatistiken oder sonstigen
+        Auswertungen darüber. Rechtsgrundlage ist unser berechtigtes Interesse an einer sicheren und
+        funktionsfähigen Bereitstellung dieser Seite (Art. 6 Abs. 1 S. 1 lit. f) DSGVO).
+      </p>
+      <p>
+        GitHub gehört zur Microsoft-Unternehmensgruppe; eine Verarbeitung in den USA findet statt. Microsoft ist
+        unter dem EU-US Data Privacy Framework zertifiziert, sodass für die Übermittlung ein
+        Angemessenheitsbeschluss der Europäischen Kommission vorliegt. Einzelheiten zur Verarbeitung durch
+        GitHub finden Sie in der
+        <a href="https://docs.github.com/de/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener noreferrer">Datenschutzerklärung von GitHub</a>.
+      </p>
+    </section>
+
+    <section id="no_tracking">
+      <h2>Keine Cookies, kein Tracking</h2>
+      <p>
+        Diese Website setzt keine Cookies, verwendet keine Analyse-, Reichweitenmessungs- oder Tracking-Dienste
+        und bindet keine Inhalte von Drittanbietern nach. Auch die verwendete Schriftart wird zusammen mit
+        dieser Seite ausgeliefert – es wird dafür keine Verbindung zu Google Fonts oder einem anderen externen
+        Anbieter aufgebaut.
+      </p>
+      <p>
+        Es findet weder eine Profilbildung noch eine automatisierte Entscheidungsfindung statt. Eine Einwilligung
+        ist für den Besuch dieser Seite deshalb nicht erforderlich; einen Cookie-Hinweis gibt es aus demselben
+        Grund nicht.
+      </p>
+    </section>
+
+    <section id="no_usage">
+      <h2>Lokale Datenspeicherung</h2>
+      <p>
+        Alle Inhalte, die Sie in der App eingeben, werden ausschließlich lokal auf Ihrem Gerät gespeichert.
+        Die App überträgt von sich aus keine dieser Daten an uns oder an Dritte; sie enthält dafür keine
+        Schnittstelle, keine Analyse- und keine Tracking-Dienste.
+      </p>
+      <p>
+        Zu Inhalten, die Sie selbst aus der App heraus weitergeben, siehe
+        <a href="#sharing">Weitergabe durch Sie</a>. Nur auf diesem Weg erreichen uns Angaben von Ihnen,
+        und auch dann nur die, die Sie uns ausdrücklich schicken.
+      </p>
+      <p>
+        Auch Erinnerungen und Benachrichtigungen werden ausschließlich lokal auf Ihrem Gerät geplant und
+        ausgelöst; es kommen keine Push-Server oder externen Benachrichtigungsdienste zum Einsatz.
+      </p>
+      <p>
+        Sie haben jederzeit die Möglichkeit, alle gespeicherten Daten zu löschen, indem Sie die Einträge in
+        der App löschen oder die App deinstallieren. Unter Android können Sie zusätzlich die App-Daten in den
+        Android-Einstellungen zurücksetzen.
+      </p>
+    </section>
+
+    <section id="sharing">
+      <h2>Weitergabe durch Sie: Teilen, Anfragetext und Feedback</h2>
+      <p>
+        An drei Stellen können Sie Inhalte aus der App heraus weitergeben. Das geschieht jeweils nur auf
+        Ihre ausdrückliche Aktion hin und nie selbsttätig.
+      </p>
+      <p>
+        <strong>Statistik als Bild teilen:</strong> Die App erzeugt aus Ihren Einträgen ein Bild und
+        übergibt es der Teilen-Funktion Ihres Betriebssystems. Wohin das Bild geht, bestimmen Sie mit der
+        App und dem Empfänger, die Sie dort auswählen. Wir erhalten das Bild nicht.
+      </p>
+      <p>
+        <strong>Anfragetext an einen Programmanbieter:</strong> Die App stellt aus den Angaben des
+        jeweiligen Eintrags einen fertigen Text zusammen und kopiert ihn auf Tastendruck in die
+        Zwischenablage. Auf Wunsch öffnet sie anschließend das Formular oder die Website des Anbieters.
+        Den Text dort einzusetzen und abzuschicken, ist Ihr eigener Schritt. Für die weitere Verarbeitung
+        gilt dann die Datenschutzerklärung des jeweiligen Anbieters. Wir erhalten diesen Text nicht.
+      </p>
+      <p>
+        <strong>Feedback an uns:</strong> Über „Feedback senden“ öffnet die App eine vorbereitete E-Mail an
+        <a href="mailto:meilenmeer@googlemail.com">meilenmeer@googlemail.com</a>, also an uns. Sie enthält
+        Ihren eigenen Text und einen technischen Block mit App-Version, Betriebssystemversion, Gerätemodell
+        und Spracheinstellung. Einträge aus der App werden nicht mitgeschickt. Ob Sie die Mail absenden und
+        was darin steht, entscheiden Sie; die Absenderadresse ist die Ihres E-Mail-Kontos.
+      </p>
+      <p>
+        Wir verarbeiten diese Angaben ausschließlich, um Ihre Nachricht zu beantworten, gemeldete Fehler
+        nachzuvollziehen und Ihre Anregungen und Wünsche bei der Weiterentwicklung der App zu
+        berücksichtigen. Rechtsgrundlage ist unser berechtigtes Interesse an der Beantwortung von Anfragen
+        sowie an der Pflege und Verbesserung der App (Art. 6 Abs. 1 S. 1 lit. f) DSGVO). Wir bewahren Ihre
+        Nachricht so lange auf, wie wir sie für die Bearbeitung, für Rückfragen und für den Zusammenhang
+        mit späteren Meldungen benötigen; danach löschen wir sie, soweit keine Aufbewahrungspflichten
+        entgegenstehen. Das Postfach wird bei Google betrieben. Greifen wir eine Anregung auf, notieren wir
+        sie ohne Ihre Kontaktdaten in unserer Aufgabenliste; diese Notiz bleibt unabhängig von der
+        Nachricht bestehen.
+      </p>
+    </section>
+
+    <section id="androidvitals">
+      <h2>Google Play Console / Android Vitals (Android)</h2>
+      <p>
+        Sobald die App über den Google Play Store installiert wird, erhebt Google automatisch technische
+        Diagnosedaten wie Absturzberichte und Performance-Metriken (sog. Android Vitals). Diese Daten werden
+        von Google aggregiert und uns als Entwickler in anonymisierter Form in der Google Play Console zur
+        Verfügung gestellt. Wir nutzen diese Informationen ausschließlich zur Verbesserung der App-Stabilität.
+      </p>
+      <p>
+        Für die Verarbeitung durch Google gilt die
+        <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Datenschutzerklärung von Google</a>.
+      </p>
+    </section>
+
+    <section id="applediagnostics">
+      <h2>App Store / Apple-Diagnosedaten (iOS)</h2>
+      <p>
+        Wenn Sie die App über den Apple App Store installieren und bei der Einrichtung Ihres Geräts der
+        Weitergabe von Analysedaten an App-Entwickler zugestimmt haben, erhebt Apple automatisch technische
+        Diagnosedaten wie Absturzberichte und Performance-Metriken. Diese Daten werden uns als Entwickler in nicht personenbezogener Form zur Verfügung gestellt. Wir
+        nutzen diese Informationen ausschließlich zur Verbesserung der App-Stabilität.
+      </p>
+      <p>
+        Sie können die Weitergabe jederzeit in den iOS-Einstellungen unter Datenschutz &amp; Sicherheit &gt;
+        Analyse &amp; Verbesserungen deaktivieren. Für die Verarbeitung durch Apple gilt die
+        <a href="https://www.apple.com/legal/privacy/" target="_blank" rel="noopener noreferrer">Datenschutzerklärung von Apple</a>.
+      </p>
+    </section>
+
+    <section id="google_backup">
+      <h2>Google Backup (Android)</h2>
+      <p>
+        Wenn Sie auf Ihrem Gerät Google Backup aktiviert haben, können App-Daten automatisch in Ihrem
+        persönlichen Google Drive gesichert werden. Diese Sicherung erfolgt ausschließlich in Ihrem eigenen
+        Google-Konto — der Entwickler hat keinen Zugriff darauf. Sie können Google Backup jederzeit in den
+        Android-Einstellungen unter System &gt; Sicherung deaktivieren. Für die Verarbeitung durch Google gilt die
+        <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Datenschutzerklärung von Google</a>.
+      </p>
+    </section>
+
+    <section id="icloud_backup">
+      <h2>iCloud-Backup (iOS)</h2>
+      <p>
+        Ist auf Ihrem Gerät das iCloud-Backup aktiviert, sichert das Betriebssystem die in der App gespeicherten Daten 
+        (Ihre erfassten Einkäufe, Konten- und Shop-Namen) automatisch in Ihr persönliches iCloud-Konto. 
+        Diese Sicherung wird nicht durch die App ausgelöst und erfolgt ausschließlich in Ihrem eigenen iCloud-Konto. 
+        Der Entwickler hat darauf keinen Zugriff und erhält keine Kenntnis von den gesicherten Daten.
+      </p>
+      <p>
+        Sie können das iCloud-Backup in den iOS-Einstellungen im Bereich „iCloud"
+        jederzeit vollständig deaktivieren oder diese App gezielt von der Sicherung
+        ausnehmen. Für die Verarbeitung der Backup-Daten durch Apple gilt die
+        <a href="https://www.apple.com/legal/privacy/" target="_blank" rel="noopener noreferrer">Datenschutzerklärung von Apple</a>.
+      </p>
+    </section>
+
+    <section id="m2427">
+      <h2>Maßgebliche Rechtsgrundlagen</h2>
+      <p>
+        <strong>Maßgebliche Rechtsgrundlagen nach der DSGVO:</strong> Im Folgenden erhalten Sie eine Übersicht
+        der Rechtsgrundlagen der DSGVO, auf deren Basis wir personenbezogene Daten verarbeiten. Bitte nehmen
+        Sie zur Kenntnis, dass neben den Regelungen der DSGVO nationale Datenschutzvorgaben in Ihrem bzw.
+        unserem Wohn- oder Sitzland gelten können. Sollten ferner im Einzelfall speziellere Rechtsgrundlagen
+        maßgeblich sein, teilen wir Ihnen diese in der Datenschutzerklärung mit.
+      </p>
+      <ul>
+        <li>
+          <strong>Einwilligung (Art. 6 Abs. 1 S. 1 lit. a) DSGVO)</strong> – Die betroffene Person hat ihre
+          Einwilligung in die Verarbeitung der sie betreffenden personenbezogenen Daten für einen spezifischen
+          Zweck oder mehrere bestimmte Zwecke gegeben.
+        </li>
+        <li>
+          <strong>Rechtliche Verpflichtung (Art. 6 Abs. 1 S. 1 lit. c) DSGVO)</strong> – Die Verarbeitung ist
+          zur Erfüllung einer rechtlichen Verpflichtung erforderlich, der der Verantwortliche unterliegt.
+        </li>
+        <li>
+          <strong>Berechtigte Interessen (Art. 6 Abs. 1 S. 1 lit. f) DSGVO)</strong> – die Verarbeitung ist
+          zur Wahrung der berechtigten Interessen des Verantwortlichen oder eines Dritten notwendig,
+          vorausgesetzt, dass die Interessen, Grundrechte und Grundfreiheiten der betroffenen Person, die den
+          Schutz personenbezogener Daten verlangen, nicht überwiegen.
+        </li>
+      </ul>
+      <p style="margin-top: 0.75rem;">
+        <strong>Nationale Datenschutzregelungen in Deutschland:</strong> Zusätzlich zu den Datenschutzregelungen
+        der DSGVO gelten nationale Regelungen zum Datenschutz in Deutschland. Hierzu gehört insbesondere das
+        Gesetz zum Schutz vor Missbrauch personenbezogener Daten bei der Datenverarbeitung
+        (Bundesdatenschutzgesetz – BDSG). Das BDSG enthält insbesondere Spezialregelungen zum Recht auf
+        Auskunft, zum Recht auf Löschung, zum Widerspruchsrecht, zur Verarbeitung besonderer Kategorien
+        personenbezogener Daten, zur Verarbeitung für andere Zwecke und zur Übermittlung sowie automatisierten
+        Entscheidungsfindung im Einzelfall einschließlich Profiling. Ferner können Landesdatenschutzgesetze
+        der einzelnen Bundesländer zur Anwendung gelangen.
+      </p>
+    </section>
+
+    <section id="m10">
+      <h2>Rechte der betroffenen Personen</h2>
+      <p>
+        Rechte der betroffenen Personen aus der DSGVO: Ihnen stehen als Betroffene nach der DSGVO verschiedene
+        Rechte zu, die sich insbesondere aus Art. 15 bis 21 DSGVO ergeben:
+      </p>
+      <ul>
+        <li>
+          <strong>Widerspruchsrecht: Sie haben das Recht, aus Gründen, die sich aus Ihrer besonderen Situation
+          ergeben, jederzeit gegen die Verarbeitung der Sie betreffenden personenbezogenen Daten, die aufgrund
+          von Art. 6 Abs. 1 lit. e oder f DSGVO erfolgt, Widerspruch einzulegen; dies gilt auch für ein auf
+          diese Bestimmungen gestütztes Profiling. Werden die Sie betreffenden personenbezogenen Daten
+          verarbeitet, um Direktwerbung zu betreiben, haben Sie das Recht, jederzeit Widerspruch gegen die
+          Verarbeitung der Sie betreffenden personenbezogenen Daten zum Zwecke derartiger Werbung einzulegen;
+          dies gilt auch für das Profiling, soweit es mit solcher Direktwerbung in Verbindung steht.</strong>
+        </li>
+        <li>
+          <strong>Widerrufsrecht bei Einwilligungen:</strong> Sie haben das Recht, erteilte Einwilligungen
+          jederzeit zu widerrufen.
+        </li>
+        <li>
+          <strong>Auskunftsrecht:</strong> Sie haben das Recht, eine Bestätigung darüber zu verlangen, ob
+          betreffende Daten verarbeitet werden und auf Auskunft über diese Daten sowie auf weitere Informationen
+          und Kopie der Daten entsprechend den gesetzlichen Vorgaben.
+        </li>
+        <li>
+          <strong>Recht auf Berichtigung:</strong> Sie haben entsprechend den gesetzlichen Vorgaben das Recht,
+          die Vervollständigung der Sie betreffenden Daten oder die Berichtigung der Sie betreffenden
+          unrichtigen Daten zu verlangen.
+        </li>
+        <li>
+          <strong>Recht auf Löschung und Einschränkung der Verarbeitung:</strong> Sie haben nach Maßgabe der
+          gesetzlichen Vorgaben das Recht, zu verlangen, dass Sie betreffende Daten unverzüglich gelöscht
+          werden, bzw. alternativ nach Maßgabe der gesetzlichen Vorgaben eine Einschränkung der Verarbeitung
+          der Daten zu verlangen.
+        </li>
+        <li>
+          <strong>Recht auf Datenübertragbarkeit:</strong> Sie haben das Recht, Sie betreffende Daten, die Sie
+          uns bereitgestellt haben, nach Maßgabe der gesetzlichen Vorgaben in einem strukturierten, gängigen
+          und maschinenlesbaren Format zu erhalten oder deren Übermittlung an einen anderen Verantwortlichen
+          zu fordern.
+        </li>
+        <li>
+          <strong>Beschwerde bei Aufsichtsbehörde:</strong> Sie haben unbeschadet eines anderweitigen
+          verwaltungsrechtlichen oder gerichtlichen Rechtsbehelfs das Recht auf Beschwerde bei einer
+          Aufsichtsbehörde, insbesondere in dem Mitgliedstaat ihres gewöhnlichen Aufenthaltsorts, ihres
+          Arbeitsplatzes oder des Orts des mutmaßlichen Verstoßes, wenn Sie der Ansicht sind, dass die
+          Verarbeitung der Sie betreffenden personenbezogenen Daten gegen die Vorgaben der DSGVO verstößt.
+        </li>
+      </ul>
+      <p style="margin-top: 0.75rem;">
+        Da lokal gespeicherte App-Daten ausschließlich auf Ihrem Gerät liegen und wir keinen Zugriff darauf
+        haben, können Sie diese Daten jederzeit selbst einsehen, bearbeiten und löschen.
+      </p>
+      <p style="margin-top: 0.75rem;">
+        Für Anfragen zu den von Google bzw. Apple erhobenen Diagnosedaten (Android Vitals bzw.
+        Apple-Analysedaten) wenden Sie sich bitte an uns unter der oben genannten E-Mail-Adresse.
+      </p>
+      <p style="margin-top: 0.75rem;">
+        Zuständige Aufsichtsbehörde:<br>
+        <a href="https://www.bfdi.bund.de" target="_blank" rel="noopener noreferrer">
+          Bundesbeauftragter für den Datenschutz und die Informationsfreiheit (BfDI)
+        </a><br>
+        Graurheindorfer Str. 153, 53117 Bonn
+      </p>
+    </section>
+
+    <section id="m15">
+      <h2>Änderung und Aktualisierung</h2>
+      <p>
+        Wir bitten Sie, sich regelmäßig über den Inhalt unserer Datenschutzerklärung zu informieren. Wir
+        passen die Datenschutzerklärung an, sobald die Änderungen der von uns durchgeführten
+        Datenverarbeitungen dies erforderlich machen. Wir informieren Sie, sobald durch die Änderungen eine
+        Mitwirkungshandlung Ihrerseits (z. B. Einwilligung) oder eine sonstige individuelle Benachrichtigung
+        erforderlich wird.
+      </p>
+      <p>
+        Sofern wir in dieser Datenschutzerklärung Adressen und Kontaktinformationen von Unternehmen und
+        Organisationen angeben, bitten wir zu beachten, dass die Adressen sich über die Zeit ändern können
+        und bitten die Angaben vor Kontaktaufnahme zu prüfen.
+      </p>
+    </section>
+
+    <section id="ext_lin">
+      <h2>Externe Links</h2>
+      <p>
+        Diese App und diese Website enthalten Links zu externen Diensten. Durch das Öffnen dieser Links
+        verlassen Sie die App bzw. diese Website; wir haben keine Kontrolle über die Inhalte oder Datenschutzpraktiken dieser Dienste und übernehmen
+        dafür keine Verantwortung. Wir empfehlen, die Datenschutzerklärung jeder externen Website zu lesen,
+        die Sie besuchen.
+      </p>
+    </section>
+
+    <footer>
+      <p>
+        <a href="https://dein-impressum.de/meilenmeer" target="_blank" rel="noopener noreferrer">Impressum</a>
+      </p>
+      <p class="seal">
+        <a href="https://datenschutz-generator.de/" title="Rechtstext von Dr. Schwenke - für weitere Informationen bitte anklicken." target="_blank" rel="noopener noreferrer nofollow">
+          Zu Teilen erstellt mit kostenlosem Datenschutz-Generator.de von Dr. Thomas Schwenke
+        </a>
+      </p>
+      <p style="margin-top: 0.75rem;">Stand: 11. September 2026 &nbsp;·&nbsp; Rechtsraum: Deutschland</p>
+    </footer>
+
+  </div>
+</body>
+</html>

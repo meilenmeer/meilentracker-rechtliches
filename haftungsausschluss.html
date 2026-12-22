@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Haftungsausschluss</title>
+  <style>
+    /* Inter (SIL OFL 1.1) wird lokal ausgeliefert - keine Verbindung zu Google Fonts. */
+    @font-face {
+      font-family: 'Inter';
+      font-style: normal;
+      font-weight: 300 600;
+      font-display: swap;
+      src: url('fonts/inter-latin.woff2') format('woff2');
+      unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
+        U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215,
+        U+FEFF, U+FFFD;
+    }
+    @font-face {
+      font-family: 'Inter';
+      font-style: normal;
+      font-weight: 300 600;
+      font-display: swap;
+      src: url('fonts/inter-latin-ext.woff2') format('woff2');
+      unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304,
+        U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0,
+        U+2113, U+2C60-2C7F, U+A720-A7FF;
+    }
+    :root {
+      /* Markenpalette - Werte 1:1 aus app/src/main/res/values/colors.xml.
+         Keine neuen Farben, damit App und Rechtstexte nicht auseinanderlaufen. */
+      --bg:         #F5F5F7;                   /* background      */
+      --surface:    #FFFFFF;                   /* card_background */
+      --border:     #CFCFD1;                   /* divider         */
+      --accent:     #1B5CC2;                   /* accent_medium   */
+      /* accent_light (#4D85E8) traegt als Linktext auf Weiss nur 3,60:1 und
+         faellt damit unter die WCAG-Grenze von 4,5:1. Im Light-Theme deshalb
+         eine Blau-Stufe; die Hierarchie kommt ueber Groesse und Gewicht. */
+      --accent-mid: #1B5CC2;                   /* accent_medium   */
+      --text:       rgba(26, 26, 35, 0.855);   /* text_primary  #DA1A1A23 */
+      /* text_secondary traegt auf --bg nur 3,72:1 und liegt damit unter der
+         WCAG-AA-Grenze von 4,5:1 fuer Fliesstext; betroffen sind Intro,
+         Meta-Zeile und Footer. Bewusst so entschieden - siehe Kommentar im
+         Dark-Block. Nicht ohne Ruecksprache "korrigieren". */
+      --text-muted: #7E7E7F;                   /* text_secondary */
+      --tag-bg:     rgba(26, 26, 35, 0.059);   /* stats_chip_bg #0F1A1A23 */
+      --tag-text:   rgba(26, 26, 35, 0.855);   /* text_primary   */
+      --radius:     10px;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        /* Werte 1:1 aus app/src/main/res/values-night/colors.xml. */
+        --bg:         #0E203A;                 /* background      */
+        --surface:    #1F2E4A;                 /* card_background */
+        --border:     #2F3E5A;                 /* divider         */
+        /* accent_light traegt auf card_background nur 3,77:1, also unter der
+           WCAG-AA-Grenze von 4,5:1 - betrifft jede H2 und jeden Link. Bewusst
+           akzeptiert: Markentreue geht hier vor Kontrast. Ein aufgehelltes
+           Blau waere eine zweite Blau-Definition neben colors.xml, und genau
+           die soll es nicht geben. Aenderung nur nach Ruecksprache. */
+        --accent:     #4D85E8;                 /* accent_light    */
+        --accent-mid: #4D85E8;                 /* accent_light    */
+        --text:       #FFFFFF;                 /* text_primary    */
+        --text-muted: #8A9EBA;                 /* text_secondary  */
+        --tag-bg:     rgba(255, 255, 255, 0.078); /* stats_chip_bg #14FFFFFF */
+        --tag-text:   #FFFFFF;                 /* text_primary    */
+      }
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      font-size: 16px;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', sans-serif;
+      font-weight: 300;
+      line-height: 1.75;
+      padding: 2rem 1rem 4rem;
+    }
+
+    .wrapper {
+      max-width: 740px;
+      margin: 0 auto;
+    }
+
+    /* ── Header ── */
+    header {
+      padding: 3rem 0 2.5rem;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 2.5rem;
+    }
+
+    .eyebrow {
+      font-family: 'Inter', sans-serif;
+      font-weight: 600;
+      font-size: 0.72rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent-mid);
+      margin-bottom: 0.75rem;
+    }
+
+    h1 {
+      font-family: 'Inter', sans-serif;
+      font-weight: 600;
+      font-size: clamp(1.8rem, 5vw, 2.6rem);
+      line-height: 1.2;
+      color: var(--accent);
+      letter-spacing: -0.01em;
+    }
+
+    .meta {
+      margin-top: 1rem;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      display: flex;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    /* ── Intro ── */
+    .intro {
+      font-size: 1rem;
+      color: var(--text-muted);
+      margin-bottom: 2.5rem;
+      padding-left: 1rem;
+      border-left: 3px solid var(--accent-mid);
+    }
+
+    /* ── Sections ── */
+    section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.6rem 1.8rem;
+      margin-bottom: 1rem;
+      transition: border-color 0.2s ease;
+    }
+
+    section:hover {
+      border-color: var(--accent-mid);
+    }
+
+    h2 {
+      font-family: 'Inter', sans-serif;
+      font-weight: 600;
+      font-size: 1.05rem;
+      color: var(--accent);
+      margin-bottom: 0.6rem;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    h2 .icon {
+      font-size: 1rem;
+      flex-shrink: 0;
+      opacity: 0.8;
+    }
+
+    p {
+      font-size: 0.93rem;
+      color: var(--text);
+      line-height: 1.8;
+    }
+
+    /* ── Highlight box (Backup-Hinweis) ── */
+    .note {
+      background: var(--tag-bg);
+      border-left: 3px solid var(--accent-mid);
+      border-radius: 0 6px 6px 0;
+      padding: 0.75rem 1rem;
+      margin-top: 0.85rem;
+      font-size: 0.88rem;
+      color: var(--tag-text);
+      line-height: 1.65;
+    }
+
+    /* ── Important callout (Haftung) ── */
+    .callout {
+      background: var(--tag-bg);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 0.75rem 1rem;
+      margin-top: 0.85rem;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      line-height: 1.65;
+    }
+
+    .callout strong {
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    /* ── Footer ── */
+    footer {
+      margin-top: 3rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border);
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      text-align: center;
+      line-height: 1.6;
+    }
+
+    /* ── Responsive ── */
+    @media (max-width: 480px) {
+      section {
+        padding: 1.2rem 1.2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrapper">
+
+    <header>
+      <p class="eyebrow">Rechtliche Hinweise</p>
+      <h1>Haftungsausschluss</h1>
+      <div class="meta">
+        <span>App: Meilentracker</span>
+        <span>Rechtsraum: Deutschland</span>
+      </div>
+    </header>
+
+    <p class="intro">
+      Diese App dient ausschließlich der persönlichen Nachverfolgung von Einkäufen und Meilengutschriften
+      im Rahmen von Vielfliegerprogrammen und Bonusprogrammen wie Miles &amp; More oder Payback.
+      Sie stellt kein Finanzprodukt dar und gibt keine Kauf-, Investitions-, steuerlichen oder rechtlichen Empfehlungen.
+    </p>
+
+    <section>
+      <h2>Keine Garantie für Nachtragungen</h2>
+      <p>
+        Die App unterstützt dabei, Einkäufe zu dokumentieren und Meilengutschriften nachzuverfolgen.
+        Eine erfolgreiche Nachtragung von Meilen oder Punkten kann jedoch nicht garantiert werden.
+        Ob eine Nachtragung möglich ist, hängt ausschließlich von den jeweiligen Programmkonditionen,
+        Fristen und der Entscheidung des Programmbetreibers ab.
+      </p>
+    </section>
+
+    <section>
+      <h2>Eigenverantwortung des Nutzers</h2>
+      <p>
+        Es liegt in der Verantwortung des Nutzers, seine Berechtigung zur Nachtragung selbst zu prüfen,
+        die geltenden Teilnahmebedingungen des jeweiligen Programms zu kennen, eingetragene Daten auf
+        Richtigkeit und Vollständigkeit zu überprüfen sowie Fristen und Anforderungen der jeweiligen
+        Programme eigenständig einzuhalten.
+      </p>
+    </section>
+
+    <section>
+      <h2>Keine Gewähr für Programmkonditionen</h2>
+      <p>
+        Meilen- und Bonusprogramme können ihre Konditionen, Umrechnungskurse und Teilnahmebedingungen
+        jederzeit und ohne Vorankündigung ändern. Die App bildet solche Änderungen nicht automatisch ab.
+      </p>
+      <p>
+        Die App zeigt an einzelnen Stellen Angaben zu Programmen Dritter an, etwa Umrechnungsverhältnisse,
+        Mindesttransfers und Transferdauern. Diese Angaben sind unverbindliche Anhaltspunkte. Sie beruhen
+        auf öffentlich zugänglichen Quellen und können unvollständig, veraltet oder fehlerhaft sein.
+        Maßgeblich ist allein die Auskunft des jeweiligen Anbieters; ein Transfer ist in der Regel
+        endgültig und lässt sich nicht rückgängig machen.
+      </p>
+    </section>
+
+    <section>
+      <h2>Rechner und Einordnungen</h2>
+      <p>
+        Die in der App enthaltenen Rechner arbeiten mit den Werten, die der Nutzer selbst einträgt, und mit
+        den oben genannten Angaben zu Programmen Dritter. Ihre Ergebnisse sind unverbindliche Anhaltspunkte
+        für eigene Überlegungen.
+      </p>
+      <p>
+        Das gilt auch für Einordnungen, die die App vornimmt, etwa errechnete Gegenwerte oder grafische
+        Hervorhebungen. Solche Einordnungen sind Rechenhilfen und keine Empfehlung, einen Transfer, eine
+        Buchung oder einen Einkauf vorzunehmen oder zu unterlassen.
+      </p>
+    </section>
+
+    <section>
+      <h2>Datenverlust</h2>
+      <p>
+        Alle Daten werden lokal auf dem Gerät gespeichert. Eine eigene automatische Datensicherung stellt die
+        App nicht bereit; sie nutzt ausschließlich die Sicherungsfunktion des jeweiligen Betriebssystems.
+      </p>
+      <p>
+        <strong>Android:</strong> Sofern der Nutzer Google Auto Backup aktiviert hat, können App-Daten
+        automatisch in Google Drive gesichert und auf einem neuen Gerät wiederhergestellt werden.
+      </p>
+      <p>
+        <strong>iOS:</strong> Ist auf dem Gerät das iCloud-Backup aktiviert, sichert das Betriebssystem die
+        App-Daten automatisch in das persönliche iCloud-Konto des Nutzers und stellt sie auf einem neuen Gerät
+        wieder her. Die Sicherung wird nicht durch die App ausgelöst und kann in den iOS-Einstellungen
+        deaktiviert oder für diese App gezielt ausgenommen werden.
+      </p>
+      <p>
+        Ohne eine solche Sicherung sind alle eingetragenen Daten bei Deinstallation, Gerätewechsel oder
+        Datenverlust unwiderruflich verloren. Ob eine Sicherung tatsächlich vorliegt und wiederherstellbar ist,
+        liegt außerhalb unseres Einflussbereichs.
+      </p>
+      <div class="note">
+        ℹ️ Bei aktivierter Sicherung gelten die
+        <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer"
+           style="color: var(--accent-mid); text-decoration: underline;">
+          Datenschutzbestimmungen von Google</a> bzw. die
+        <a href="https://www.apple.com/legal/privacy/" target="_blank" rel="noopener noreferrer"
+           style="color: var(--accent-mid); text-decoration: underline;">
+          Datenschutzerklärung von Apple</a>.
+      </div>
+    </section>
+
+    <section>
+      <h2>Technische Fehler &amp; Kompatibilität</h2>
+      <p>
+        Die App wird ohne Gewähr auf fehlerfreien Betrieb bereitgestellt. Fehlfunktionen, Abstürze oder
+        fehlerhafte Berechnungen können nicht vollständig ausgeschlossen werden. Ein fehlerfreier Betrieb
+        auf allen Geräten sowie nach OS-Updates oder Systemänderungen kann nicht garantiert werden.
+      </p>
+    </section>
+
+    <section>
+      <h2>Drittanbieter-Links</h2>
+      <p>
+        Die App enthält Links zu externen Websites von Programmanbietern wie Miles &amp; More oder Payback.
+        Für die Inhalte, Verfügbarkeit oder Richtigkeit dieser Seiten wird keine Verantwortung übernommen.
+      </p>
+    </section>
+
+    <section>
+      <h2>Gerätesicherheit</h2>
+      <p>
+        Da alle Daten lokal auf dem Gerät gespeichert sind, sind sie bei Verlust oder Diebstahl des Geräts
+        für Dritte potenziell zugänglich. Für den Schutz des Geräts und der darauf gespeicherten Daten
+        ist der Nutzer selbst verantwortlich.
+      </p>
+    </section>
+
+    <section>
+      <h2>Haftungsbeschränkung</h2>
+      <p>
+        Die Nutzung dieser App erfolgt auf eigene Verantwortung. Für entgangene Meilen, Punkte oder
+        sonstige Nachteile, die auf fehlerhaften Eintragungen, abgelaufenen Fristen, ablehnenden
+        Entscheidungen der Programmbetreiber oder technischen Fehlern beruhen, wird keine Haftung übernommen.
+      </p>
+      </section>
+
+    <section>
+      <h2>Kein Ersatz für professionelle Beratung</h2>
+      <p>
+        Die App ersetzt keine rechtliche, steuerliche oder finanzielle Beratung durch qualifizierte Fachleute.
+      </p>
+    </section>
+
+    <section>
+      <h2>Datenschutz &amp; Hosting dieser Seite</h2>
+      <p>
+        Diese Seite wird von der GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA,
+        im Rahmen des Dienstes „GitHub Pages“ gehostet. Beim Aufruf verarbeitet GitHub technisch notwendige
+        Zugriffsdaten – insbesondere die IP-Adresse –, um die Seite auszuliefern und die Sicherheit des
+        Dienstes zu gewährleisten. Wir selbst erhalten darauf keinen Zugriff und keine Besucherstatistiken.
+      </p>
+      <p>
+        Diese Seite setzt keine Cookies, verwendet keine Analyse- oder Tracking-Dienste und bindet keine
+        Inhalte von Drittanbietern nach; auch die verwendete Schriftart wird zusammen mit dieser Seite
+        ausgeliefert. Alle Einzelheiten einschließlich der Rechtsgrundlagen und der Rechte betroffener
+        Personen stehen in der
+        <a href="https://meilenmeer.github.io/meilentracker-privacy-policy/" target="_blank" rel="noopener noreferrer"
+           style="color: var(--accent-mid); text-decoration: underline;">
+          Datenschutzerklärung</a>.
+      </p>
+    </section>
+
+    <section>
+      <h2>Marken und Programmnamen</h2>
+      <p>
+        In der App und auf dieser Seite werden Namen von Programmen, Fluggesellschaften, Hotelgruppen,
+        Kreditkarten und weiteren Unternehmen genannt, um die jeweiligen Angebote zu bezeichnen. Alle
+        genannten Programm-, Unternehmens- und Markennamen sowie Logos sind Eigentum der jeweiligen
+        Inhaber.
+      </p>
+      <p>
+        Sofern nicht ausdrücklich anders angegeben, besteht keine Verbindung, Partnerschaft,
+        Zusammenarbeit oder sonstige Beziehung zu diesen Unternehmen, und die App wird von ihnen weder
+        herausgegeben noch unterstützt oder geprüft.
+      </p>
+    </section>
+
+    <section>
+      <h2>Impressum</h2>
+      <p>
+        Die vollständigen Anbieterangaben stehen im
+        <a href="https://dein-impressum.de/meilenmeer" target="_blank" rel="noopener noreferrer" style="color: var(--accent-mid); text-decoration: underline;">Impressum</a>.
+      </p>
+    </section>
+
+    <section>
+      <h2>Änderungsvorbehalt</h2>
+      <p>
+        Dieser Haftungsausschluss kann angepasst werden. Bei wesentlichen Änderungen werden Nutzer
+        im Rahmen eines App-Updates oder durch einen In-App-Hinweis informiert.
+        Es gilt jeweils die aktuelle in der App hinterlegte Version.
+      </p>
+    </section>
+
+    <section>
+      <h2>Anwendbares Recht</h2>
+      <p>
+        Es gilt das Recht der Bundesrepublik Deutschland.
+      </p>
+    </section>
+
+    <section>
+      <h2>Salvatorische Klausel</h2>
+      <p>
+        Sollte eine Bestimmung dieses Haftungsausschlusses unwirksam sein, bleibt die Wirksamkeit
+        der übrigen Bestimmungen davon unberührt.
+      </p>
+    </section>
+
+    <footer>
+      <p>
+        <a href="https://dein-impressum.de/meilenmeer" target="_blank" rel="noopener noreferrer" style="color: var(--accent-mid); text-decoration: underline;">Impressum</a>
+        &nbsp;·&nbsp;
+        <a href="https://meilenmeer.github.io/meilentracker-privacy-policy/" target="_blank" rel="noopener noreferrer" style="color: var(--accent-mid); text-decoration: underline;">Datenschutzerklärung</a>
+      </p>
+      <p style="margin-top: 0.5rem;">Zuletzt aktualisiert: September 2026 &nbsp;·&nbsp; Anwendbares Recht: Deutschland</p>
+    </footer>
+
+  </div>
+</body>
+</html>
