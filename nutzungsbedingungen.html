@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nutzungsbedingungen · Meilentracker</title>
+  <style>
+    /* Inter (SIL OFL 1.1) wird lokal ausgeliefert - keine Verbindung zu Google Fonts. */
+    @font-face {
+      font-family: 'Inter';
+      font-style: normal;
+      font-weight: 300 600;
+      font-display: swap;
+      src: url('fonts/inter-latin.woff2') format('woff2');
+      unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
+        U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215,
+        U+FEFF, U+FFFD;
+    }
+    @font-face {
+      font-family: 'Inter';
+      font-style: normal;
+      font-weight: 300 600;
+      font-display: swap;
+      src: url('fonts/inter-latin-ext.woff2') format('woff2');
+      unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304,
+        U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0,
+        U+2113, U+2C60-2C7F, U+A720-A7FF;
+    }
+    :root {
+      /* Markenpalette - Werte 1:1 aus app/src/main/res/values/colors.xml.
+         Keine neuen Farben, damit App und Rechtstexte nicht auseinanderlaufen. */
+      --bg:         #F5F5F7;                   /* background      */
+      --surface:    #FFFFFF;                   /* card_background */
+      --border:     #CFCFD1;                   /* divider         */
+      --accent:     #1B5CC2;                   /* accent_medium   */
+      /* accent_light (#4D85E8) traegt als Linktext auf Weiss nur 3,60:1 und
+         faellt damit unter die WCAG-Grenze von 4,5:1. Im Light-Theme deshalb
+         eine Blau-Stufe; die Hierarchie kommt ueber Groesse und Gewicht. */
+      --accent-mid: #1B5CC2;                   /* accent_medium   */
+      --text:       rgba(26, 26, 35, 0.855);   /* text_primary  #DA1A1A23 */
+      /* text_secondary traegt auf --bg nur 3,72:1 und liegt damit unter der
+         WCAG-AA-Grenze von 4,5:1 fuer Fliesstext; betroffen sind Intro,
+         Meta-Zeile und Footer. Bewusst so entschieden - siehe Kommentar im
+         Dark-Block. Nicht ohne Ruecksprache "korrigieren". */
+      --text-muted: #7E7E7F;                   /* text_secondary */
+      --tag-bg:     rgba(26, 26, 35, 0.059);   /* stats_chip_bg #0F1A1A23 */
+      --tag-text:   rgba(26, 26, 35, 0.855);   /* text_primary   */
+      --radius:     10px;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        /* Werte 1:1 aus app/src/main/res/values-night/colors.xml. */
+        --bg:         #0E203A;                 /* background      */
+        --surface:    #1F2E4A;                 /* card_background */
+        --border:     #2F3E5A;                 /* divider         */
+        /* accent_light traegt auf card_background nur 3,77:1, also unter der
+           WCAG-AA-Grenze von 4,5:1 - betrifft jede H2 und jeden Link. Bewusst
+           akzeptiert: Markentreue geht hier vor Kontrast. Ein aufgehelltes
+           Blau waere eine zweite Blau-Definition neben colors.xml, und genau
+           die soll es nicht geben. Aenderung nur nach Ruecksprache. */
+        --accent:     #4D85E8;                 /* accent_light    */
+        --accent-mid: #4D85E8;                 /* accent_light    */
+        --text:       #FFFFFF;                 /* text_primary    */
+        --text-muted: #8A9EBA;                 /* text_secondary  */
+        --tag-bg:     rgba(255, 255, 255, 0.078); /* stats_chip_bg #14FFFFFF */
+        --tag-text:   #FFFFFF;                 /* text_primary    */
+      }
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      font-size: 16px;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', sans-serif;
+      font-weight: 300;
+      line-height: 1.75;
+      padding: 2rem 1rem 4rem;
+    }
+
+    .wrapper {
+      max-width: 740px;
+      margin: 0 auto;
+    }
+
+    /* ── Header ── */
+    header {
+      padding: 3rem 0 2.5rem;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 2.5rem;
+    }
+
+    .eyebrow {
+      font-family: 'Inter', sans-serif;
+      font-weight: 600;
+      font-size: 0.72rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent-mid);
+      margin-bottom: 0.75rem;
+    }
+
+    h1 {
+      font-family: 'Inter', sans-serif;
+      font-weight: 600;
+      font-size: clamp(1.8rem, 5vw, 2.6rem);
+      line-height: 1.2;
+      color: var(--accent);
+      letter-spacing: -0.01em;
+    }
+
+    .meta {
+      margin-top: 1rem;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      display: flex;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    /* ── Intro ── */
+    .intro {
+      font-size: 1rem;
+      color: var(--text-muted);
+      margin-bottom: 2.5rem;
+      padding-left: 1rem;
+      border-left: 3px solid var(--accent-mid);
+    }
+
+    /* ── Sections ── */
+    section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.6rem 1.8rem;
+      margin-bottom: 1rem;
+      transition: border-color 0.2s ease;
+    }
+
+    section:hover {
+      border-color: var(--accent-mid);
+    }
+
+    h2 {
+      font-family: 'Inter', sans-serif;
+      font-weight: 600;
+      font-size: 1.05rem;
+      color: var(--accent);
+      margin-bottom: 0.6rem;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    h2 .icon {
+      font-size: 1rem;
+      flex-shrink: 0;
+      opacity: 0.8;
+    }
+
+    p {
+      font-size: 0.93rem;
+      color: var(--text);
+      line-height: 1.8;
+    }
+
+    /* ── Highlight box (Backup-Hinweis) ── */
+    .note {
+      background: var(--tag-bg);
+      border-left: 3px solid var(--accent-mid);
+      border-radius: 0 6px 6px 0;
+      padding: 0.75rem 1rem;
+      margin-top: 0.85rem;
+      font-size: 0.88rem;
+      color: var(--tag-text);
+      line-height: 1.65;
+    }
+
+    /* ── Important callout (Haftung) ── */
+    .callout {
+      background: var(--tag-bg);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 0.75rem 1rem;
+      margin-top: 0.85rem;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      line-height: 1.65;
+    }
+
+    .callout strong {
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    /* ── Footer ── */
+    footer {
+      margin-top: 3rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border);
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      text-align: center;
+      line-height: 1.6;
+    }
+
+    /* ── Responsive ── */
+    @media (max-width: 480px) {
+      section {
+        padding: 1.2rem 1.2rem;
+      }
+    }
+
+    section p + p, section ul + p, section p + ul { margin-top: 0.75rem; }
+    section ul { padding-left: 1.2rem; font-size: 0.93rem; line-height: 1.8; }
+  </style>
+</head>
+<body>
+  <div class="wrapper">
+
+    <header>
+      <p class="eyebrow">Rechtliche Hinweise</p>
+      <h1>Nutzungsbedingungen</h1>
+      <div class="meta">
+        <span>App: Meilentracker</span>
+        <span>Stand: 22. Dezember 2026</span>
+        <span>Rechtsraum: Deutschland</span>
+      </div>
+    </header>
+
+    <p class="intro">
+      Diese Nutzungsbedingungen regeln die Nutzung der App „Meilentracker“ einschließlich der kostenpflichtigen Zusatzfunktionen „Meilentracker Pro“ und unsere Leistungen dafür. Wer beim Kauf Ihr Verkäufer ist, steht in Abschnitt 4. Abschnitte, die nur für Apple oder nur für Google Play gelten, sind gekennzeichnet.
+    </p>
+
+    <section id="s1">
+      <h2>1. Anbieterin und Geltungsbereich</h2>
+      <p>(1) Anbieterin ist Natalie Dach, c/o MediaMinds360, Lothringer Str. 17, 63450 Hanau, E-Mail: <a href="mailto:meilenmeer@googlemail.com" style="color: var(--accent-mid); text-decoration: underline;">meilenmeer@googlemail.com</a> („wir“). Weitere Angaben stehen im <a href="https://dein-impressum.de/meilenmeer" target="_blank" rel="noopener noreferrer" style="color: var(--accent-mid); text-decoration: underline;">Impressum</a>.</p>
+      <p>(2) Diese Bedingungen gelten für die Nutzung der App und ihrer Widgets unter Android, iOS und iPadOS durch Verbraucherinnen und Verbraucher. Für den App-Store selbst gelten zusätzlich die Bedingungen von Apple bzw. Google.</p>
+    </section>
+
+    <section id="s2">
+      <h2>2. Leistungen</h2>
+      <p>(1) Mit der App erfassen Sie Einkäufe und verfolgen, ob dafür Meilen oder Punkte gutgeschrieben werden. Ein Benutzerkonto, eine Synchronisierung zwischen Geräten und einen eigenen Datenexport gibt es nicht.</p>
+      <p>(2) <strong>Kostenlos</strong> sind insbesondere: Einträge erfassen und verwalten, automatische Statuswechsel, Erinnerungen zu festen Zeiten, Anfragetext in der Standardfassung, Schnellrechner, Gegenwert-Rechner, Transferpartner-Übersicht, Statistik einschließlich Teilen als Bild (ohne erweiterte Auswertungen) und zwei Belege je Kalendermonat.</p>
+      <p>(3) <strong>Meilentracker Pro</strong> umfasst zusätzlich:</p>
+      <ul>
+        <li>Belege ohne Monatsgrenze,</li>
+        <li>Gutscheintracker,</li>
+        <li>„Airline zu Programm“,</li>
+        <li>erweiterte Statistik (Effizienz),</li>
+        <li>frei wählbare Erinnerungszeiten,</li>
+        <li>eigene Vorlage für den Anfragetext,</li>
+        <li>Widgets (unter iOS auch ein Steuerelement im Kontrollzentrum) zum schnellen Öffnen von Funktionen.</li>
+      </ul>
+      <p>(4) Unabhängig von Pro können Sie höchstens zehn Belege je Eintrag hinzufügen. Von der App erzeugte Kopien mit Anfragetext zählen nicht mit.</p>
+      <p>(5) Angaben zu Programmen Dritter und Rechenergebnisse sind Hilfen auf dem ausgelieferten Stand bzw. auf Basis Ihrer Eingaben. Eine bestimmte Gutschrift, Nachtragung, Prämienverfügbarkeit oder einen bestimmten Gegenwert schulden wir nicht. Näheres beschreibt der <a href="haftungsausschluss.html" style="color: var(--accent-mid); text-decoration: underline;">Haftungsausschluss</a>; unsere Verantwortung für die vertragsgemäße Funktion der App bleibt davon unberührt.</p>
+    </section>
+
+    <section id="s3">
+      <h2>3. Voraussetzungen</h2>
+      <p>Die App benötigt Android 8.0 oder neuer bzw. iOS oder iPadOS 26.5 oder neuer. Kauf, Wiederherstellung und Verwaltung von Meilentracker Pro benötigen ein Apple- bzw. Google-Konto und eine Internetverbindung. Die übrigen Funktionen arbeiten ohne Internetverbindung; ein bereits bekannter Abo-Status wird auf dem Gerät zwischengespeichert.</p>
+    </section>
+
+    <section id="s4">
+      <h2>4. Vertragsschluss</h2>
+      <p>(1) Der Vertrag über die kostenlosen Funktionen kommt zustande, wenn Sie die App herunterladen und nutzen. Sie können ihn jederzeit beenden, indem Sie die App löschen.</p>
+      <p>(2) Meilentracker Pro erwerben Sie als Abonnement innerhalb der App über den Kaufdialog des App-Stores. Preis und Laufzeit werden vor dem Kauf angezeigt. Mit der Bestätigung im Kaufdialog geben Sie eine verbindliche Bestellung ab. Die Bestätigung und die Rechnung erhalten Sie vom App-Store.</p>
+      <p>(3) <strong>Apple:</strong> Verkäufer und Zahlungsabwickler ist für Kundinnen und Kunden in der EU die Apple Distribution International Ltd., Hollyhill Industrial Estate, Hollyhill, Cork, Irland. Die App, ihre Funktionen und deren Bereitstellung stammen von uns.</p>
+      <p>(4) <strong>Google Play:</strong> Bei Käufen bis zum 28. Februar 2027 ist Verkäufer die Google Commerce Limited, Dublin, Irland. Google hat angekündigt, dass ab dem 1. März 2027 die Entwickler selbst Verkäufer werden. Wir passen diese Bedingungen vorher an. Die App, ihre Funktionen und deren Bereitstellung stammen von uns.</p>
+      <p>(5) Vertragssprache ist Deutsch. Sie können diese Bedingungen auf dieser Seite abrufen, speichern und ausdrucken.</p>
+    </section>
+
+    <section id="s5">
+      <h2>5. Preise, Laufzeit und Kündigung</h2>
+      <p>(1) Es gilt der Preis, den der App-Store vor dem Kauf anzeigt, einschließlich gesetzlicher Umsatzsteuer.</p>
+      <p>(2) Meilentracker Pro hat eine erste Laufzeit von einem Jahr und wird jährlich im Voraus abgerechnet. Was danach gilt, hängt davon ab, wer Verkäufer ist (Abschnitt 4).</p>
+      <p><strong>Verkäufer ist der App-Store</strong> (Apple sowie Google Play bei Käufen bis zum 28. Februar 2027): Verlängerung, Kündigung und Erstattung richten sich nach den Bedingungen des Stores. Gesetzliche Rechte bleiben unberührt.</p>
+      <p><strong>Wir sind Verkäufer</strong> (Google Play bei Käufen ab dem 1. März 2027): Sie können bis zum Ablauf des ersten Jahres zu dessen Ende kündigen. Tun Sie das nicht, verlängert sich das Abonnement auf unbestimmte Zeit, und Sie können es jederzeit mit einer Frist von einem Monat kündigen. Bereits bezahlte Beträge für die Zeit nach dem Ende des Vertrags erstatten wir anteilig.</p>
+      <p>(3) Sie kündigen in der Abo-Verwaltung Ihres Stores: unter iOS in den Einstellungen unter Ihrem Namen im Bereich „Abonnements“ (Apple verlangt in der Regel eine Kündigung spätestens 24 Stunden vor Ablauf), unter Android in <a href="https://play.google.com/store/account/subscriptions" target="_blank" rel="noopener noreferrer" style="color: var(--accent-mid); text-decoration: underline;">Google Play</a>. Auch aus der App heraus gelangen Sie zur Abo-Verwaltung. Sie können uns Ihre Kündigung außerdem per E-Mail mitteilen; wir sagen Ihnen dann, wie sie im Store wirksam umgesetzt wird.</p>
+      <p>(4) <strong>Das Löschen der App kündigt das Abonnement nicht.</strong> Das Recht zur außerordentlichen Kündigung aus wichtigem Grund bleibt unberührt.</p>
+      <p>(5) Eine Preiserhöhung gilt für ein laufendes Abonnement nur mit Ihrer Zustimmung.</p>
+      <p>(6) Ihr Kauf ist an das Apple- bzw. Google-Konto gebunden, mit dem Sie gekauft haben, und lässt sich nicht zwischen Apple und Google übertragen.</p>
+    </section>
+
+    <section id="s6">
+      <h2>6. Widerrufsrecht</h2>
+      <p>(1) Verbraucherinnen und Verbrauchern steht bei Fernabsatzverträgen grundsätzlich ein vierzehntägiges Widerrufsrecht zu. Da Sie Meilentracker Pro vom Store erwerben, erklären Sie den Widerruf gegenüber dem Store. Voraussetzungen, Ausnahmen, ein etwaiges Erlöschen bei sofortiger Bereitstellung und das Muster-Widerrufsformular ergeben sich aus dessen Bedingungen.</p>
+      <p>(2) <strong>Apple:</strong> Apple Distribution International Ltd., Apple Support, Hollyhill Industrial Estate, Hollyhill, Cork, Irland, E-Mail <a href="mailto:rightofwithdrawal@apple.com" style="color: var(--accent-mid); text-decoration: underline;">rightofwithdrawal@apple.com</a>, oder über die Kaufhistorie Ihres Apple-Kontos. <a href="https://www.apple.com/legal/internet-services/itunes/de/terms.html" target="_blank" rel="noopener noreferrer" style="color: var(--accent-mid); text-decoration: underline;">Bedingungen für Apple-Medienservices</a>.</p>
+      <p>(3) <strong>Google Play:</strong> Google Commerce Limited, c/o Customer Support, 70 Sir John Rogerson’s Quay, Dublin 2, D02 R296, Irland. <a href="https://play.google/intl/de_de/play-terms/" target="_blank" rel="noopener noreferrer" style="color: var(--accent-mid); text-decoration: underline;">Nutzungsbedingungen von Google Play</a>.</p>
+      <p>(4) Bei Fragen zu einem Kauf helfen wir Ihnen gern per E-Mail.</p>
+    </section>
+
+    <section id="s7">
+      <h2>7. Ende von Meilentracker Pro</h2>
+      <p>Endet Ihr Abonnement, gilt wieder der kostenlose Umfang. Die App löscht dabei keine Ihrer Daten. Gespeicherte Belege bleiben sichtbar; neue sind im Rahmen der Monatsgrenze möglich. Gutscheine bleiben gespeichert, sind aber erst mit Pro wieder zugänglich. Erinnerungen und Anfragetext kehren zur Standardeinstellung zurück; Ihre Anpassungen bleiben für eine spätere Freischaltung gespeichert.</p>
+    </section>
+
+    <section id="s8">
+      <h2>8. Nutzungsrechte</h2>
+      <p>(1) Wir räumen Ihnen ein einfaches, nicht übertragbares Recht ein, die App für private Zwecke auf Geräten zu nutzen, die Ihnen gehören oder über die Sie verfügen, im Rahmen der Nutzungsregeln des App-Stores. Unter iOS gilt ergänzend der Standard-Lizenzvertrag von Apple; bei Widersprüchen gehen diese Bedingungen vor, soweit dies zulässig ist.</p>
+      <p>(2) Sie dürfen die App nicht verbreiten, vermieten, verändern oder zurückentwickeln und technische Freischaltungen nicht umgehen, soweit das Gesetz oder eine Open-Source-Lizenz dies nicht ausdrücklich erlaubt.</p>
+      <p>(3) Ihre Inhalte gehören Ihnen. Wir erhalten daran keine Rechte.</p>
+    </section>
+
+    <section id="s9">
+      <h2>9. Ihre Verantwortung</h2>
+      <p>Prüfen Sie Ihre Angaben, die Anfragetexte und die Fristen der Programme selbst. Speichern und versenden Sie mit der App nur Inhalte, zu denen Sie berechtigt sind. Sichern Sie Ihre Daten und Ihr Gerät und bewahren Sie wichtige Nachweise zusätzlich außerhalb der App auf. Unter Android sind Belegbilder nicht Teil der Datensicherung.</p>
+    </section>
+
+    <section id="s10">
+      <h2>10. Aktualisierungen und Änderungen der App</h2>
+      <p>(1) Für Meilentracker Pro stellen wir während der Laufzeit die Aktualisierungen bereit, die für den vertragsgemäßen Zustand erforderlich sind, einschließlich Sicherheitsaktualisierungen, und informieren Sie darüber (§ 327f BGB). Sie erhalten sie über den App-Store. Installieren Sie eine bereitgestellte Aktualisierung nicht in angemessener Zeit, haften wir nicht für Mängel, die allein darauf beruhen, sofern wir Sie über die Verfügbarkeit und die Folgen informiert haben und die unterbliebene Installation nicht auf einer mangelhaften Anleitung beruht.</p>
+      <p>(2) Darüber hinaus ändern wir Meilentracker Pro nur aus triftigem Grund, etwa wegen geänderter Betriebssysteme, rechtlicher Vorgaben, geänderter Angebote Dritter oder zur Sicherheit. Ihnen entstehen dadurch keine zusätzlichen Kosten, und wir informieren Sie klar und verständlich. Beeinträchtigt eine Änderung die Nutzbarkeit mehr als unerheblich, informieren wir Sie rechtzeitig vorher auf einem dauerhaften Datenträger, und Sie können den Vertrag nach § 327r BGB innerhalb von 30 Tagen unentgeltlich beenden.</p>
+    </section>
+
+    <section id="s11">
+      <h2>11. Mängelrechte</h2>
+      <p>Für Meilentracker Pro gelten die gesetzlichen Vorschriften über digitale Produkte (§§ 327 ff. BGB). Melden Sie Mängel gern per E-Mail oder über „Feedback senden“. Ansprüche gegen den Store als Verkäufer bleiben unberührt.</p>
+    </section>
+
+    <section id="s12">
+      <h2>12. Haftung</h2>
+      <p>(1) Wir haften unbeschränkt für Vorsatz und grobe Fahrlässigkeit, für Schäden aus der Verletzung des Lebens, des Körpers oder der Gesundheit, nach dem Produkthaftungsgesetz und im Umfang einer übernommenen Garantie.</p>
+      <p>(2) Bei leicht fahrlässiger Verletzung einer wesentlichen Vertragspflicht, also einer Pflicht, deren Erfüllung die ordnungsgemäße Durchführung des Vertrags erst ermöglicht und auf deren Einhaltung Sie regelmäßig vertrauen dürfen, ist die Haftung auf den vertragstypischen, vorhersehbaren Schaden begrenzt.</p>
+      <p>(3) Im Übrigen ist die Haftung für leichte Fahrlässigkeit ausgeschlossen.</p>
+      <p>(4) Bei Schäden durch Datenverlust ist ein Mitverschulden zu berücksichtigen, etwa wenn eine zumutbare Sicherung unterblieben ist.</p>
+      <p>(5) Diese Regelungen gelten auch zugunsten unserer Erfüllungsgehilfen.</p>
+    </section>
+
+    <section id="s13">
+      <h2>13. Ergänzende Bestimmungen für Apple-Geräte</h2>
+      <p>(1) Diese Bedingungen bestehen zwischen Ihnen und uns, nicht mit Apple. Für die App und ihre Inhalte sind allein wir verantwortlich. Apple ist nicht verpflichtet, Wartung oder Support zu leisten.</p>
+      <p>(2) Erfüllt die App eine anwendbare Gewährleistung nicht, können Sie Apple benachrichtigen; Apple erstattet dann gegebenenfalls den Kaufpreis. Weitergehende Gewährleistungspflichten treffen Apple im gesetzlich zulässigen Umfang nicht.</p>
+      <p>(3) Für Ansprüche von Ihnen oder Dritten wegen der App, etwa aus Produkthaftung, Verbraucher- oder Datenschutzrecht oder wegen der Verletzung von Schutzrechten, sind wir und nicht Apple zuständig.</p>
+      <p>(4) Sie sichern zu, dass Sie sich nicht in einem Land befinden, das einem US-Embargo unterliegt oder von der US-Regierung als Terrorismus unterstützend eingestuft ist, und dass Sie auf keiner US-Sperrliste stehen. Beachten Sie bei der Nutzung die für Sie geltenden Bedingungen Dritter, etwa Ihres Mobilfunkanbieters.</p>
+      <p>(5) Apple und seine Tochtergesellschaften sind Drittbegünstigte dieser Bedingungen und können sie Ihnen gegenüber durchsetzen.</p>
+    </section>
+
+    <section id="s14">
+      <h2>14. Änderungen dieser Bedingungen</h2>
+      <p>Änderungen dieser Bedingungen werden für laufende Verträge nur wirksam, wenn Sie ihnen zustimmen. Schweigen gilt nicht als Zustimmung.</p>
+    </section>
+
+    <section id="s15">
+      <h2>15. Schlussbestimmungen</h2>
+      <p>(1) Es gilt das Recht der Bundesrepublik Deutschland unter Ausschluss des UN-Kaufrechts. Zwingende Verbraucherschutzvorschriften des Staates Ihres gewöhnlichen Aufenthalts bleiben unberührt. Es gelten die gesetzlichen Gerichtsstände.</p>
+      <p>(2) Wir sind nicht verpflichtet und nicht bereit, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen.</p>
+      <p>(3) Sind einzelne Bestimmungen unwirksam, bleibt der Vertrag im Übrigen wirksam; an ihre Stelle treten die gesetzlichen Vorschriften.</p>
+      <p>(4) Wie wir personenbezogene Daten verarbeiten, steht in der <a href="datenschutz.html" style="color: var(--accent-mid); text-decoration: underline;">Datenschutzerklärung</a>.</p>
+    </section>
+
+    <footer>
+      <p>
+        <a href="https://dein-impressum.de/meilenmeer" target="_blank" rel="noopener noreferrer" style="color: var(--accent-mid); text-decoration: underline;">Impressum</a> &nbsp;·&nbsp;
+        <a href="datenschutz.html" style="color: var(--accent-mid); text-decoration: underline;">Datenschutzerklärung</a> &nbsp;·&nbsp;
+        <a href="haftungsausschluss.html" style="color: var(--accent-mid); text-decoration: underline;">Haftungsausschluss</a>
+      </p>
+      <p style="margin-top: 0.75rem;">Stand: 22. Dezember 2026 &nbsp;·&nbsp; Rechtsraum: Deutschland</p>
+    </footer>
+
+  </div>
+</body>
+</html>

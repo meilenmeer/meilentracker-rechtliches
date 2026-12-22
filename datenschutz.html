@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Datenschutzerklärung</title>
+  <title>Datenschutzerklärung · Meilentracker</title>
   <style>
     /* Inter (SIL OFL 1.1) wird lokal ausgeliefert - keine Verbindung zu Google Fonts. */
     @font-face {
@@ -253,6 +253,9 @@
         padding: 1.2rem 1.2rem;
       }
     }
+
+    section p + p, section ul + p, section p + ul { margin-top: 0.75rem; }
+    section ul { padding-left: 1.2rem; font-size: 0.93rem; line-height: 1.8; }
   </style>
 </head>
 <body>
@@ -262,358 +265,193 @@
       <p class="eyebrow">Rechtliche Hinweise</p>
       <h1>Datenschutzerklärung</h1>
       <div class="meta">
-        <span>Stand: 11. September 2026</span>
+        <span>App: Meilentracker</span>
+        <span>Stand: 22. Dezember 2026</span>
         <span>Rechtsraum: Deutschland</span>
       </div>
     </header>
 
     <p class="intro">
-      Mit der folgenden Datenschutzerklärung möchten wir Sie darüber aufklären, welche Arten Ihrer personenbezogenen Daten
-      (nachfolgend auch kurz als "Daten" bezeichnet) wir zu welchen Zwecken und in welchem Umfang im Rahmen der Bereitstellung
-      unserer Applikation verarbeiten. Sie gilt für die App auf beiden angebotenen Plattformen (Android und iOS)
-      sowie für die von uns bereitgestellten Websites mit den Rechtstexten zur App (Datenschutzerklärung und
-      Haftungsausschluss); plattform- und websitespezifische Abschnitte sind entsprechend gekennzeichnet.
-      <br><br>
-      Die verwendeten Begriffe sind nicht geschlechtsspezifisch.
+      Mit dieser Datenschutzerklärung klären wir Sie darüber auf, welche personenbezogenen Daten (nachfolgend „Daten“) wir im Zusammenhang mit der App „Meilentracker“ zu welchen Zwecken und in welchem Umfang verarbeiten. Sie gilt für die App unter Android, iOS und iPadOS samt Widgets sowie für die von uns bereitgestellten Websites mit den Rechtstexten zur App. Plattformspezifische Abschnitte sind gekennzeichnet. Die verwendeten Begriffe sind nicht geschlechtsspezifisch.
     </p>
 
-    <!-- Inhaltsübersicht -->
     <section class="toc">
       <h2>Inhaltsübersicht</h2>
       <ul class="index">
-        <li><a href="#verantwortliche">Verantwortliche</a></li>
-        <li><a href="#m3">Kontakt</a></li>
+        <li><a href="#verantwortliche">Verantwortliche und Kontakt</a></li>
+        <li><a href="#kurz">Das Wichtigste in Kürze</a></li>
+        <li><a href="#lokal">Daten, die auf Ihrem Gerät bleiben</a></li>
+        <li><a href="#belege">Belege, Kamera und Fotos</a></li>
+        <li><a href="#berechtigungen">Berechtigungen der Android-App</a></li>
+        <li><a href="#kauf">Kauf von Meilentracker Pro</a></li>
+        <li><a href="#revenuecat">Abo-Verwaltung über RevenueCat</a></li>
+        <li><a href="#sharing">Weitergabe durch Sie</a></li>
+        <li><a href="#diagnose">Diagnosedaten der App-Stores</a></li>
+        <li><a href="#backup">Sicherung durch das Betriebssystem</a></li>
         <li><a href="#hosting">Bereitstellung dieser Website (GitHub Pages)</a></li>
-        <li><a href="#no_tracking">Keine Cookies, kein Tracking</a></li>
-        <li><a href="#no_usage">Lokale Datenspeicherung</a></li>
-        <li><a href="#sharing">Weitergabe durch Sie: Teilen, Anfragetext und Feedback</a></li>
-        <li><a href="#androidvitals">Google Play Console / Android Vitals (Android)</a></li>
-        <li><a href="#applediagnostics">App Store / Apple-Diagnosedaten (iOS)</a></li>
-        <li><a href="#google_backup">Google Backup (Android)</a></li>
-        <li><a href="#icloud_backup">iCloud-Backup (iOS)</a></li>
-        <li><a href="#m2427">Maßgebliche Rechtsgrundlagen</a></li>
-        <li><a href="#m10">Rechte der betroffenen Personen</a></li>
-        <li><a href="#m15">Änderung und Aktualisierung</a></li>
-        <li><a href="#ext_lin">Externe Links</a></li>
+        <li><a href="#empfaenger">Empfänger und Drittländer</a></li>
+        <li><a href="#loeschung">Speicherdauer und Löschung</a></li>
+        <li><a href="#rechte">Ihre Rechte</a></li>
+        <li><a href="#aenderungen">Änderungen und externe Links</a></li>
       </ul>
     </section>
 
     <section id="verantwortliche">
-      <h2>Verantwortliche</h2>
-      <p>
-        Natalie Dach<br>
-        c/o MediaMinds360<br>
-        Lothringer Str. 17, 63450 Hanau<br>
-        E-Mail: <a href="mailto:meilenmeer@googlemail.com">meilenmeer@googlemail.com</a>
-      </p>
+      <h2>Verantwortliche und Kontakt</h2>
+      <p>Natalie Dach<br>c/o MediaMinds360<br>Lothringer Str. 17, 63450 Hanau<br>E-Mail: <a href="mailto:meilenmeer@googlemail.com" style="color: var(--accent-mid); text-decoration: underline;">meilenmeer@googlemail.com</a></p>
+      <p>Bei Fragen zum Datenschutz wenden Sie sich an diese E-Mail-Adresse.</p>
     </section>
 
-    <section id="m3">
-      <h2>Kontakt</h2>
-      <p>Bei Fragen zur Datenschutzerklärung wenden Sie sich an die obige E-Mail-Adresse.</p>
+    <section id="kurz">
+      <h2>Das Wichtigste in Kürze</h2>
+      <ul>
+        <li>Was Sie in der App erfassen (Einkäufe, Belege, Gutscheine, Notizen), wird auf Ihrem Gerät gespeichert. Die App überträgt diese Inhalte nicht an uns, und wir betreiben dafür keinen Server.</li>
+        <li>Die App ist nicht vollständig offline: Für „Meilentracker Pro“ verbindet sie sich mit dem App-Store und mit dem Dienstleister RevenueCat. Das geschieht auch dann, wenn Sie nichts kaufen.</li>
+        <li>Es gibt kein Benutzerkonto, keine Werbung und kein Tracking über Apps oder Websites anderer Anbieter hinweg.</li>
+        <li>Ansonsten verlassen Inhalte Ihr Gerät nur, wenn Sie sie selbst weitergeben oder Ihr Betriebssystem sie nach Ihren Einstellungen sichert.</li>
+      </ul>
+    </section>
+
+    <section id="lokal">
+      <h2>Daten, die auf Ihrem Gerät bleiben</h2>
+      <p>Die App speichert lokal insbesondere:</p>
+      <ul>
+        <li>Einträge zu Einkäufen: Kaufdatum, Shop, Partnerprogramm, Konto, Produkt, Coupon oder Aktion, Bestellnummer, Einkaufswert, Meilen und Punkte, Status, erwartetes Gutschriftsdatum und Kommentare,</li>
+        <li>von Ihnen angelegte Shops, Partner und Konten,</li>
+        <li>Belege (Bilder),</li>
+        <li>Gutscheine mit Werten, Einlösungen, Umwandlungen und Kommentaren,</li>
+        <li>Einstellungen, etwa Filter, Erinnerungszeiten und Ihre Vorlage für den Anfragetext,</li>
+        <li>den zuletzt bekannten Pro-Status sowie Zähler, mit denen der Hinweis auf Meilentracker Pro höchstens zweimal von selbst erscheint.</li>
+      </ul>
+      <p>Erfassen Sie Angaben zu anderen Personen (etwa ein Konto eines Haushaltsmitglieds oder einen Beleg mit fremdem Namen), bleiben auch diese auf Ihrem Gerät.</p>
+      <p>Erinnerungen, Benachrichtigungen und automatische Statuswechsel werden ausschließlich auf Ihrem Gerät geplant und ausgeführt; Push-Server setzen wir nicht ein. Dafür kann das Betriebssystem die App im Hintergrund starten. Widgets und, unter iOS, die Taste im Kontrollzentrum öffnen Funktionen der App und zeigen keine Inhalte Ihrer Einträge.</p>
+      <p>Die Angaben zu Vielfliegerprogrammen, Airlines und Transferpartnern sind in der App enthalten und werden nicht aus dem Internet abgerufen.</p>
+    </section>
+
+    <section id="belege">
+      <h2>Belege, Kamera und Fotos</h2>
+      <p>Sie können einem Eintrag freiwillig Belege hinzufügen.</p>
+      <ul>
+        <li><strong>Aufnehmen:</strong> Unter iOS fragt das System nach Ihrer Erlaubnis für die Kamera. Unter Android ruft die App die Kamera-App Ihres Geräts auf und verlangt keine eigene Kameraberechtigung.</li>
+        <li><strong>Auswählen:</strong> Sie wählen Bilder in der Fotoauswahl des Betriebssystems aus. Die App erhält nur die ausgewählten Bilder.</li>
+        <li><strong>Speichern:</strong> Die App speichert eine verkleinerte, neu erzeugte Kopie in ihrem eigenen Speicherbereich. Zusatzangaben der Originaldatei wie der Aufnahmeort werden nicht übernommen. Was auf dem Bild selbst zu sehen ist, bleibt enthalten.</li>
+        <li><strong>Kein Upload:</strong> Die App wertet Bildinhalte nicht aus und lädt keine Belege hoch.</li>
+        <li><strong>In Fotos sichern:</strong> Nur auf Ihre Aktion hin legt die App Kopien in Ihren Fotos ab, auf Wunsch mit dem Anfragetext auf dem Bild. Die App liest Ihre Mediathek dafür nicht. Nutzt Ihre Foto-App eine Cloud-Synchronisierung, werden die Kopien dort mit übertragen.</li>
+      </ul>
+      <p>Erteilte Erlaubnisse können Sie jederzeit in den Einstellungen des Betriebssystems widerrufen.</p>
+    </section>
+
+    <section id="berechtigungen">
+      <h2>Berechtigungen der Android-App</h2>
+      <ul>
+        <li><strong>Benachrichtigungen:</strong> für Erinnerungen.</li>
+        <li><strong>Internet und Netzwerkstatus:</strong> für Kauf und Freischaltung von Meilentracker Pro.</li>
+        <li><strong>Käufe über Google Play:</strong> für In-App-Käufe.</li>
+        <li><strong>Speicherzugriff (nur bis Android 9):</strong> um Belege in Ihre Fotos zu sichern.</li>
+        <li><strong>Hintergrundausführung und Start nach Geräteneustart:</strong> damit Erinnerungen und Statuswechsel auch bei geschlossener App funktionieren.</li>
+      </ul>
+    </section>
+
+    <section id="kauf">
+      <h2>Kauf von Meilentracker Pro</h2>
+      <p>Käufe werden über den App-Store Ihres Geräts abgewickelt. Zahlungsdaten geben Sie ausschließlich dort an; wir erhalten weder Kreditkarten- noch Bankdaten.</p>
+      <ul>
+        <li><strong>Apple App Store (iOS):</strong> Anbieterin für Kundinnen und Kunden in der EU ist die Apple Distribution International Ltd., Irland. Es gilt die <a href="https://www.apple.com/legal/privacy/" target="_blank" rel="noopener noreferrer" style="color: var(--accent-mid); text-decoration: underline;">Datenschutzerklärung von Apple</a>.</li>
+        <li><strong>Google Play (Android):</strong> Anbieter für Nutzerinnen und Nutzer in der EU sind die Google Ireland Limited und die Google Commerce Limited, Dublin, Irland. Die Kaufbibliothek von Google kann dabei technische Daten zum Kaufvorgang an Google senden. Es gilt die <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer" style="color: var(--accent-mid); text-decoration: underline;">Datenschutzerklärung von Google</a>.</li>
+      </ul>
+      <p>Die Store-Betreiber stellen uns Verkaufs- und Abrechnungsangaben bereit, etwa Produkt, Zeitpunkt, Betrag und Land sowie bei Google Play die Bestellnummer. Wir verarbeiten sie zur Vertragsabwicklung (Art. 6 Abs. 1 S. 1 lit. b DSGVO) und zur Erfüllung steuer- und handelsrechtlicher Pflichten (lit. c).</p>
+    </section>
+
+    <section id="revenuecat">
+      <h2>Abo-Verwaltung über RevenueCat</h2>
+      <p>Um Käufe zu prüfen, freizuschalten, wiederherzustellen und zu verwalten und um die Kaufseite anzuzeigen, nutzen wir den Dienst der RevenueCat, Inc., 1032 E Brandon Blvd #3003, Brandon, FL 33511, USA. RevenueCat verarbeitet die Daten in unserem Auftrag (Art. 28 DSGVO).</p>
+      <p><strong>Wann:</strong> Die App richtet die Verbindung bei jedem Start ein, auch bei einem Start im Hintergrund und unabhängig davon, ob Sie etwas kaufen.</p>
+      <p><strong>Welche Daten:</strong></p>
+      <ul>
+        <li>eine zufällig erzeugte Kennung Ihrer Installation,</li>
+        <li>unter iOS zusätzlich die von Apple je Anbieter vergebene Gerätekennung (Identifier for Vendor),</li>
+        <li>IP-Adresse und daraus abgeleitetes Land, Gerätemodell, Betriebssystem- und App-Version, App-Kennung, Spracheinstellung und Land des App-Stores,</li>
+        <li>Kauf- und Abonnementdaten wie Produkt, Kaufbeleg, Zeitpunkte, Laufzeit, Verlängerungsstatus und Erstattung,</li>
+        <li>Angaben zur Nutzung der Kaufseite und der Abo-Verwaltung, etwa dass sie angezeigt oder geschlossen oder ein Kauf abgebrochen wurde, einschließlich Antworten auf dort gestellte Rückfragen.</li>
+      </ul>
+      <p>Die Inhalte der Kaufseite lädt die App von Servern von RevenueCat. Wir übermitteln weder Ihren Namen noch Ihre E-Mail-Adresse, keine Werbe-ID und keine Inhalte aus Ihren Einträgen. Wir werten Käufe und die Nutzung der Kaufseite aus, ohne zu wissen, wer Sie sind.</p>
+      <p><strong>Rechtsgrundlagen:</strong> Für Kauf, Freischaltung und Wiederherstellung die Vertragserfüllung (Art. 6 Abs. 1 S. 1 lit. b DSGVO). Für die Statusprüfung bei Personen ohne Kauf und für die Auswertung unser berechtigtes Interesse an einem zuverlässigen Kaufweg und an der Verbesserung des Angebots (lit. f). Soweit dabei Informationen auf Ihrem Gerät gespeichert oder ausgelesen werden, geschieht dies, weil es für die von Ihnen genutzte App mit Kauffunktion unbedingt erforderlich ist (§ 25 Abs. 2 Nr. 2 TDDDG).</p>
+      <p><strong>Übermittlung in die USA:</strong> RevenueCat verarbeitet die Daten in den USA und setzt Unterauftragsverarbeiter ein, etwa Amazon Web Services. Die Übermittlung stützt sich auf die Standardvertragsklauseln der Europäischen Kommission (Art. 46 Abs. 2 lit. c DSGVO). Näheres: <a href="https://www.revenuecat.com/dpa" target="_blank" rel="noopener noreferrer" style="color: var(--accent-mid); text-decoration: underline;">Auftragsverarbeitungsvertrag</a>, <a href="https://www.revenuecat.com/subprocessors" target="_blank" rel="noopener noreferrer" style="color: var(--accent-mid); text-decoration: underline;">Unterauftragsverarbeiter</a>, <a href="https://www.revenuecat.com/privacy" target="_blank" rel="noopener noreferrer" style="color: var(--accent-mid); text-decoration: underline;">Datenschutzerklärung von RevenueCat</a>.</p>
+      <p>Sie sind nicht verpflichtet, Daten bereitzustellen. Ohne die genannten Daten lässt sich Meilentracker Pro jedoch nicht kaufen oder freischalten.</p>
+    </section>
+
+    <section id="sharing">
+      <h2>Weitergabe durch Sie</h2>
+      <p>Inhalte aus der App geben Sie nur durch Ihre eigene Aktion weiter.</p>
+      <p><strong>Statistik als Bild teilen:</strong> Die App erzeugt aus Ihren Einträgen ein Bild und übergibt es der Teilen-Funktion Ihres Betriebssystems. Es kann Zeitraum, Summen, Namen von Partnern und Shops sowie aktive Filter enthalten, auch von Ihnen vergebene Kontonamen. Wohin es geht, bestimmen Sie. Wir erhalten es nicht.</p>
+      <p><strong>Anfragetext:</strong> Die App stellt aus den Angaben eines Eintrags und Ihrer Vorlage einen Text zusammen und kopiert ihn auf Tastendruck in die Zwischenablage. Ist eine geräteübergreifende Zwischenablage aktiviert, steht er auch auf Ihren anderen Geräten bereit. Auf Wunsch öffnet die App das Formular oder die Website des Programmanbieters oder startet einen Anruf. Einfügen und Absenden nehmen Sie selbst vor; danach gilt die Datenschutzerklärung des Anbieters. Wir erhalten den Text nicht.</p>
+      <p><strong>Feedback an uns:</strong> „Feedback senden“ öffnet eine vorbereitete E-Mail an <a href="mailto:meilenmeer@googlemail.com" style="color: var(--accent-mid); text-decoration: underline;">meilenmeer@googlemail.com</a>. Sie enthält Ihren Text und App-Version, Betriebssystemversion, Gerätemodell und Spracheinstellung, aber keine Einträge oder Belege. Ob Sie sie absenden, entscheiden Sie. Wir verarbeiten die Angaben, um Ihre Nachricht zu beantworten, Fehler nachzuvollziehen und Anregungen zu berücksichtigen (Art. 6 Abs. 1 S. 1 lit. f DSGVO, bei Anliegen zu Ihrem Kauf lit. b). Wir bewahren die Nachricht so lange auf, wie wir sie für Bearbeitung, Rückfragen und den Zusammenhang mit späteren Meldungen benötigen, und löschen sie dann, soweit keine Aufbewahrungspflichten entgegenstehen. Das Postfach wird bei Google betrieben. Greifen wir eine Anregung auf, notieren wir sie ohne Ihre Kontaktdaten in unserer Aufgabenliste.</p>
+    </section>
+
+    <section id="diagnose">
+      <h2>Diagnosedaten der App-Stores</h2>
+      <p><strong>Google Play Console / Android Vitals:</strong> Google kann abhängig von Ihren Geräteeinstellungen Absturzberichte und Leistungswerte erheben und uns in zusammengefasster Form bereitstellen.</p>
+      <p><strong>Apple:</strong> Haben Sie der Weitergabe von Analysedaten an App-Entwickler zugestimmt, erhebt Apple technische Diagnosedaten und stellt sie uns in nicht personenbezogener Form bereit. Deaktivieren können Sie das in den iOS-Einstellungen unter Datenschutz &amp; Sicherheit &gt; Analyse &amp; Verbesserungen.</p>
+      <p>Wir nutzen diese Daten ausschließlich zur Verbesserung der Stabilität (Art. 6 Abs. 1 S. 1 lit. f DSGVO).</p>
+    </section>
+
+    <section id="backup">
+      <h2>Sicherung durch das Betriebssystem</h2>
+      <p><strong>Google Backup und Gerätewechsel (Android):</strong> Bei aktivierter Sicherung werden die Datenbank der App (Einträge, Gutscheine, Stammdaten) und Ihre App-Einstellungen in Ihrem Google-Konto gesichert oder auf ein neues Gerät übertragen. <strong>Belegbilder werden nicht gesichert</strong>, ebenso wenig der Pro-Status, der Hinweiszähler und die Daten von RevenueCat. Deaktivieren können Sie die Sicherung in den Android-Einstellungen.</p>
+      <p><strong>iCloud-Backup (iOS):</strong> Bei aktiviertem iCloud-Backup sichert das Betriebssystem die in der App gespeicherten Daten einschließlich der Belegbilder, Einstellungen und des Pro-Status in Ihr persönliches iCloud-Konto. Deaktivieren können Sie es in den iOS-Einstellungen im Bereich „iCloud“, auch nur für diese App.</p>
+      <p>Die Sicherungen liegen in Ihrem eigenen Konto. Wir haben darauf keinen Zugriff.</p>
     </section>
 
     <section id="hosting">
       <h2>Bereitstellung dieser Website (GitHub Pages)</h2>
-      <p>
-        Diese Website wird von der GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA,
-        im Rahmen des Dienstes „GitHub Pages“ gehostet. Dasselbe gilt für die von uns bereitgestellte Seite
-        mit dem Haftungsausschluss zur App.
-      </p>
-      <p>
-        Beim Aufruf der Seite verarbeitet GitHub technisch notwendige Zugriffsdaten, insbesondere Ihre
-        IP-Adresse, den angeforderten Inhalt, Angaben zu Browser und Betriebssystem sowie Datum und Uhrzeit
-        des Zugriffs. GitHub nutzt diese Daten, um die Seite an Ihr Gerät auszuliefern sowie um die Sicherheit
-        und Integrität des Dienstes zu gewährleisten. Wie lange GitHub die Daten speichert, entnehmen Sie der
-        unten verlinkten Datenschutzerklärung von GitHub.
-      </p>
-      <p>
-        Wir selbst erhalten keinen Zugriff auf diese Zugriffsdaten und keine Besucherstatistiken oder sonstigen
-        Auswertungen darüber. Rechtsgrundlage ist unser berechtigtes Interesse an einer sicheren und
-        funktionsfähigen Bereitstellung dieser Seite (Art. 6 Abs. 1 S. 1 lit. f) DSGVO).
-      </p>
-      <p>
-        GitHub gehört zur Microsoft-Unternehmensgruppe; eine Verarbeitung in den USA findet statt. Microsoft ist
-        unter dem EU-US Data Privacy Framework zertifiziert, sodass für die Übermittlung ein
-        Angemessenheitsbeschluss der Europäischen Kommission vorliegt. Einzelheiten zur Verarbeitung durch
-        GitHub finden Sie in der
-        <a href="https://docs.github.com/de/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener noreferrer">Datenschutzerklärung von GitHub</a>.
-      </p>
+      <p>Die Seiten mit den Rechtstexten zur App werden von der GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA, im Rahmen von „GitHub Pages“ gehostet. Beim Aufruf verarbeitet GitHub technisch notwendige Zugriffsdaten, insbesondere IP-Adresse, angeforderten Inhalt, Angaben zu Browser und Betriebssystem sowie Datum und Uhrzeit, um die Seite auszuliefern und den Dienst abzusichern. Wir erhalten darauf keinen Zugriff und keine Besucherstatistiken. Rechtsgrundlage ist unser berechtigtes Interesse an einer sicheren Bereitstellung (Art. 6 Abs. 1 S. 1 lit. f DSGVO).</p>
+      <p>GitHub gehört zur Microsoft-Unternehmensgruppe; eine Verarbeitung in den USA findet statt. Microsoft ist unter dem EU-US Data Privacy Framework zertifiziert, sodass ein Angemessenheitsbeschluss der Europäischen Kommission vorliegt. Näheres: <a href="https://docs.github.com/de/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener noreferrer" style="color: var(--accent-mid); text-decoration: underline;">Datenschutzerklärung von GitHub</a>.</p>
+      <p>Diese Website setzt keine Cookies, verwendet keine Analyse- oder Tracking-Dienste und bindet keine Inhalte von Drittanbietern nach. Auch die Schriftart wird mit der Seite ausgeliefert.</p>
     </section>
 
-    <section id="no_tracking">
-      <h2>Keine Cookies, kein Tracking</h2>
-      <p>
-        Diese Website setzt keine Cookies, verwendet keine Analyse-, Reichweitenmessungs- oder Tracking-Dienste
-        und bindet keine Inhalte von Drittanbietern nach. Auch die verwendete Schriftart wird zusammen mit
-        dieser Seite ausgeliefert – es wird dafür keine Verbindung zu Google Fonts oder einem anderen externen
-        Anbieter aufgebaut.
-      </p>
-      <p>
-        Es findet weder eine Profilbildung noch eine automatisierte Entscheidungsfindung statt. Eine Einwilligung
-        ist für den Besuch dieser Seite deshalb nicht erforderlich; einen Cookie-Hinweis gibt es aus demselben
-        Grund nicht.
-      </p>
+    <section id="empfaenger">
+      <h2>Empfänger und Drittländer</h2>
+      <p>Empfänger sind RevenueCat (in unserem Auftrag), Apple und Google (als eigene Verantwortliche für Store, Zahlung, Diagnosedaten und Sicherungen), Google außerdem als Betreiber unseres E-Mail-Postfachs, und GitHub. Darüber hinaus geben wir Daten nur weiter, wenn wir gesetzlich dazu verpflichtet sind. Werden Daten in Länder außerhalb der EU bzw. des EWR übermittelt, geschieht dies auf Grundlage eines Angemessenheitsbeschlusses (EU-US Data Privacy Framework) oder der Standardvertragsklauseln. Eine automatisierte Entscheidungsfindung einschließlich Profiling im Sinne von Art. 22 DSGVO findet nicht statt.</p>
     </section>
 
-    <section id="no_usage">
-      <h2>Lokale Datenspeicherung</h2>
-      <p>
-        Alle Inhalte, die Sie in der App eingeben, werden ausschließlich lokal auf Ihrem Gerät gespeichert.
-        Die App überträgt von sich aus keine dieser Daten an uns oder an Dritte; sie enthält dafür keine
-        Schnittstelle, keine Analyse- und keine Tracking-Dienste.
-      </p>
-      <p>
-        Zu Inhalten, die Sie selbst aus der App heraus weitergeben, siehe
-        <a href="#sharing">Weitergabe durch Sie</a>. Nur auf diesem Weg erreichen uns Angaben von Ihnen,
-        und auch dann nur die, die Sie uns ausdrücklich schicken.
-      </p>
-      <p>
-        Auch Erinnerungen und Benachrichtigungen werden ausschließlich lokal auf Ihrem Gerät geplant und
-        ausgelöst; es kommen keine Push-Server oder externen Benachrichtigungsdienste zum Einsatz.
-      </p>
-      <p>
-        Sie haben jederzeit die Möglichkeit, alle gespeicherten Daten zu löschen, indem Sie die Einträge in
-        der App löschen oder die App deinstallieren. Unter Android können Sie zusätzlich die App-Daten in den
-        Android-Einstellungen zurücksetzen.
-      </p>
-    </section>
-
-    <section id="sharing">
-      <h2>Weitergabe durch Sie: Teilen, Anfragetext und Feedback</h2>
-      <p>
-        An drei Stellen können Sie Inhalte aus der App heraus weitergeben. Das geschieht jeweils nur auf
-        Ihre ausdrückliche Aktion hin und nie selbsttätig.
-      </p>
-      <p>
-        <strong>Statistik als Bild teilen:</strong> Die App erzeugt aus Ihren Einträgen ein Bild und
-        übergibt es der Teilen-Funktion Ihres Betriebssystems. Wohin das Bild geht, bestimmen Sie mit der
-        App und dem Empfänger, die Sie dort auswählen. Wir erhalten das Bild nicht.
-      </p>
-      <p>
-        <strong>Anfragetext an einen Programmanbieter:</strong> Die App stellt aus den Angaben des
-        jeweiligen Eintrags einen fertigen Text zusammen und kopiert ihn auf Tastendruck in die
-        Zwischenablage. Auf Wunsch öffnet sie anschließend das Formular oder die Website des Anbieters.
-        Den Text dort einzusetzen und abzuschicken, ist Ihr eigener Schritt. Für die weitere Verarbeitung
-        gilt dann die Datenschutzerklärung des jeweiligen Anbieters. Wir erhalten diesen Text nicht.
-      </p>
-      <p>
-        <strong>Feedback an uns:</strong> Über „Feedback senden“ öffnet die App eine vorbereitete E-Mail an
-        <a href="mailto:meilenmeer@googlemail.com">meilenmeer@googlemail.com</a>, also an uns. Sie enthält
-        Ihren eigenen Text und einen technischen Block mit App-Version, Betriebssystemversion, Gerätemodell
-        und Spracheinstellung. Einträge aus der App werden nicht mitgeschickt. Ob Sie die Mail absenden und
-        was darin steht, entscheiden Sie; die Absenderadresse ist die Ihres E-Mail-Kontos.
-      </p>
-      <p>
-        Wir verarbeiten diese Angaben ausschließlich, um Ihre Nachricht zu beantworten, gemeldete Fehler
-        nachzuvollziehen und Ihre Anregungen und Wünsche bei der Weiterentwicklung der App zu
-        berücksichtigen. Rechtsgrundlage ist unser berechtigtes Interesse an der Beantwortung von Anfragen
-        sowie an der Pflege und Verbesserung der App (Art. 6 Abs. 1 S. 1 lit. f) DSGVO). Wir bewahren Ihre
-        Nachricht so lange auf, wie wir sie für die Bearbeitung, für Rückfragen und für den Zusammenhang
-        mit späteren Meldungen benötigen; danach löschen wir sie, soweit keine Aufbewahrungspflichten
-        entgegenstehen. Das Postfach wird bei Google betrieben. Greifen wir eine Anregung auf, notieren wir
-        sie ohne Ihre Kontaktdaten in unserer Aufgabenliste; diese Notiz bleibt unabhängig von der
-        Nachricht bestehen.
-      </p>
-    </section>
-
-    <section id="androidvitals">
-      <h2>Google Play Console / Android Vitals (Android)</h2>
-      <p>
-        Sobald die App über den Google Play Store installiert wird, erhebt Google automatisch technische
-        Diagnosedaten wie Absturzberichte und Performance-Metriken (sog. Android Vitals). Diese Daten werden
-        von Google aggregiert und uns als Entwickler in anonymisierter Form in der Google Play Console zur
-        Verfügung gestellt. Wir nutzen diese Informationen ausschließlich zur Verbesserung der App-Stabilität.
-      </p>
-      <p>
-        Für die Verarbeitung durch Google gilt die
-        <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Datenschutzerklärung von Google</a>.
-      </p>
-    </section>
-
-    <section id="applediagnostics">
-      <h2>App Store / Apple-Diagnosedaten (iOS)</h2>
-      <p>
-        Wenn Sie die App über den Apple App Store installieren und bei der Einrichtung Ihres Geräts der
-        Weitergabe von Analysedaten an App-Entwickler zugestimmt haben, erhebt Apple automatisch technische
-        Diagnosedaten wie Absturzberichte und Performance-Metriken. Diese Daten werden uns als Entwickler in nicht personenbezogener Form zur Verfügung gestellt. Wir
-        nutzen diese Informationen ausschließlich zur Verbesserung der App-Stabilität.
-      </p>
-      <p>
-        Sie können die Weitergabe jederzeit in den iOS-Einstellungen unter Datenschutz &amp; Sicherheit &gt;
-        Analyse &amp; Verbesserungen deaktivieren. Für die Verarbeitung durch Apple gilt die
-        <a href="https://www.apple.com/legal/privacy/" target="_blank" rel="noopener noreferrer">Datenschutzerklärung von Apple</a>.
-      </p>
-    </section>
-
-    <section id="google_backup">
-      <h2>Google Backup (Android)</h2>
-      <p>
-        Wenn Sie auf Ihrem Gerät Google Backup aktiviert haben, können App-Daten automatisch in Ihrem
-        persönlichen Google Drive gesichert werden. Diese Sicherung erfolgt ausschließlich in Ihrem eigenen
-        Google-Konto — der Entwickler hat keinen Zugriff darauf. Sie können Google Backup jederzeit in den
-        Android-Einstellungen unter System &gt; Sicherung deaktivieren. Für die Verarbeitung durch Google gilt die
-        <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Datenschutzerklärung von Google</a>.
-      </p>
-    </section>
-
-    <section id="icloud_backup">
-      <h2>iCloud-Backup (iOS)</h2>
-      <p>
-        Ist auf Ihrem Gerät das iCloud-Backup aktiviert, sichert das Betriebssystem die in der App gespeicherten Daten 
-        (Ihre erfassten Einkäufe, Konten- und Shop-Namen) automatisch in Ihr persönliches iCloud-Konto. 
-        Diese Sicherung wird nicht durch die App ausgelöst und erfolgt ausschließlich in Ihrem eigenen iCloud-Konto. 
-        Der Entwickler hat darauf keinen Zugriff und erhält keine Kenntnis von den gesicherten Daten.
-      </p>
-      <p>
-        Sie können das iCloud-Backup in den iOS-Einstellungen im Bereich „iCloud"
-        jederzeit vollständig deaktivieren oder diese App gezielt von der Sicherung
-        ausnehmen. Für die Verarbeitung der Backup-Daten durch Apple gilt die
-        <a href="https://www.apple.com/legal/privacy/" target="_blank" rel="noopener noreferrer">Datenschutzerklärung von Apple</a>.
-      </p>
-    </section>
-
-    <section id="m2427">
-      <h2>Maßgebliche Rechtsgrundlagen</h2>
-      <p>
-        <strong>Maßgebliche Rechtsgrundlagen nach der DSGVO:</strong> Im Folgenden erhalten Sie eine Übersicht
-        der Rechtsgrundlagen der DSGVO, auf deren Basis wir personenbezogene Daten verarbeiten. Bitte nehmen
-        Sie zur Kenntnis, dass neben den Regelungen der DSGVO nationale Datenschutzvorgaben in Ihrem bzw.
-        unserem Wohn- oder Sitzland gelten können. Sollten ferner im Einzelfall speziellere Rechtsgrundlagen
-        maßgeblich sein, teilen wir Ihnen diese in der Datenschutzerklärung mit.
-      </p>
+    <section id="loeschung">
+      <h2>Speicherdauer und Löschung</h2>
       <ul>
-        <li>
-          <strong>Einwilligung (Art. 6 Abs. 1 S. 1 lit. a) DSGVO)</strong> – Die betroffene Person hat ihre
-          Einwilligung in die Verarbeitung der sie betreffenden personenbezogenen Daten für einen spezifischen
-          Zweck oder mehrere bestimmte Zwecke gegeben.
-        </li>
-        <li>
-          <strong>Rechtliche Verpflichtung (Art. 6 Abs. 1 S. 1 lit. c) DSGVO)</strong> – Die Verarbeitung ist
-          zur Erfüllung einer rechtlichen Verpflichtung erforderlich, der der Verantwortliche unterliegt.
-        </li>
-        <li>
-          <strong>Berechtigte Interessen (Art. 6 Abs. 1 S. 1 lit. f) DSGVO)</strong> – die Verarbeitung ist
-          zur Wahrung der berechtigten Interessen des Verantwortlichen oder eines Dritten notwendig,
-          vorausgesetzt, dass die Interessen, Grundrechte und Grundfreiheiten der betroffenen Person, die den
-          Schutz personenbezogener Daten verlangen, nicht überwiegen.
-        </li>
+        <li><strong>Daten auf Ihrem Gerät</strong> bleiben gespeichert, bis Sie sie löschen oder die App deinstallieren. Mit einem Eintrag werden seine Belege gelöscht. Ein aus seinem Gutschein umgewandelter Gutschein bleibt bestehen.</li>
+        <li><strong>Gelöschte Shops, Partner und Konten</strong> werden nicht mehr zur Auswahl angeboten; ihr Name kann gespeichert bleiben, damit bestehende Einträge ihn weiter anzeigen.</li>
+        <li><strong>Sicherungen und gesicherte Kopien</strong> in Ihrem Google- oder iCloud-Konto und in Ihren Fotos löschen Sie dort.</li>
+        <li><strong>Daten bei RevenueCat</strong> bleiben gespeichert, solange sie für Freischaltung und Abwicklung Ihres Kaufs erforderlich sind oder Aufbewahrungspflichten bestehen. Kennungen ohne Kauf bleiben gespeichert, solange wir RevenueCat nutzen oder bis Sie die Löschung verlangen. Das Deinstallieren der App löscht sie nicht. Die Löschung können Sie bei uns verlangen. Weil wir Sie anhand der Kennung nicht erkennen, benötigen wir dafür in der Regel die Bestellnummer aus der Kaufbestätigung von Apple oder Google.</li>
+        <li><strong>Abrechnungsunterlagen</strong> bewahren wir nach den gesetzlichen Fristen auf (§ 147 AO, § 257 HGB).</li>
       </ul>
-      <p style="margin-top: 0.75rem;">
-        <strong>Nationale Datenschutzregelungen in Deutschland:</strong> Zusätzlich zu den Datenschutzregelungen
-        der DSGVO gelten nationale Regelungen zum Datenschutz in Deutschland. Hierzu gehört insbesondere das
-        Gesetz zum Schutz vor Missbrauch personenbezogener Daten bei der Datenverarbeitung
-        (Bundesdatenschutzgesetz – BDSG). Das BDSG enthält insbesondere Spezialregelungen zum Recht auf
-        Auskunft, zum Recht auf Löschung, zum Widerspruchsrecht, zur Verarbeitung besonderer Kategorien
-        personenbezogener Daten, zur Verarbeitung für andere Zwecke und zur Übermittlung sowie automatisierten
-        Entscheidungsfindung im Einzelfall einschließlich Profiling. Ferner können Landesdatenschutzgesetze
-        der einzelnen Bundesländer zur Anwendung gelangen.
-      </p>
+      <p>Das Deinstallieren der App <strong>kündigt kein Abonnement</strong>.</p>
     </section>
 
-    <section id="m10">
-      <h2>Rechte der betroffenen Personen</h2>
-      <p>
-        Rechte der betroffenen Personen aus der DSGVO: Ihnen stehen als Betroffene nach der DSGVO verschiedene
-        Rechte zu, die sich insbesondere aus Art. 15 bis 21 DSGVO ergeben:
-      </p>
-      <ul>
-        <li>
-          <strong>Widerspruchsrecht: Sie haben das Recht, aus Gründen, die sich aus Ihrer besonderen Situation
-          ergeben, jederzeit gegen die Verarbeitung der Sie betreffenden personenbezogenen Daten, die aufgrund
-          von Art. 6 Abs. 1 lit. e oder f DSGVO erfolgt, Widerspruch einzulegen; dies gilt auch für ein auf
-          diese Bestimmungen gestütztes Profiling. Werden die Sie betreffenden personenbezogenen Daten
-          verarbeitet, um Direktwerbung zu betreiben, haben Sie das Recht, jederzeit Widerspruch gegen die
-          Verarbeitung der Sie betreffenden personenbezogenen Daten zum Zwecke derartiger Werbung einzulegen;
-          dies gilt auch für das Profiling, soweit es mit solcher Direktwerbung in Verbindung steht.</strong>
-        </li>
-        <li>
-          <strong>Widerrufsrecht bei Einwilligungen:</strong> Sie haben das Recht, erteilte Einwilligungen
-          jederzeit zu widerrufen.
-        </li>
-        <li>
-          <strong>Auskunftsrecht:</strong> Sie haben das Recht, eine Bestätigung darüber zu verlangen, ob
-          betreffende Daten verarbeitet werden und auf Auskunft über diese Daten sowie auf weitere Informationen
-          und Kopie der Daten entsprechend den gesetzlichen Vorgaben.
-        </li>
-        <li>
-          <strong>Recht auf Berichtigung:</strong> Sie haben entsprechend den gesetzlichen Vorgaben das Recht,
-          die Vervollständigung der Sie betreffenden Daten oder die Berichtigung der Sie betreffenden
-          unrichtigen Daten zu verlangen.
-        </li>
-        <li>
-          <strong>Recht auf Löschung und Einschränkung der Verarbeitung:</strong> Sie haben nach Maßgabe der
-          gesetzlichen Vorgaben das Recht, zu verlangen, dass Sie betreffende Daten unverzüglich gelöscht
-          werden, bzw. alternativ nach Maßgabe der gesetzlichen Vorgaben eine Einschränkung der Verarbeitung
-          der Daten zu verlangen.
-        </li>
-        <li>
-          <strong>Recht auf Datenübertragbarkeit:</strong> Sie haben das Recht, Sie betreffende Daten, die Sie
-          uns bereitgestellt haben, nach Maßgabe der gesetzlichen Vorgaben in einem strukturierten, gängigen
-          und maschinenlesbaren Format zu erhalten oder deren Übermittlung an einen anderen Verantwortlichen
-          zu fordern.
-        </li>
-        <li>
-          <strong>Beschwerde bei Aufsichtsbehörde:</strong> Sie haben unbeschadet eines anderweitigen
-          verwaltungsrechtlichen oder gerichtlichen Rechtsbehelfs das Recht auf Beschwerde bei einer
-          Aufsichtsbehörde, insbesondere in dem Mitgliedstaat ihres gewöhnlichen Aufenthaltsorts, ihres
-          Arbeitsplatzes oder des Orts des mutmaßlichen Verstoßes, wenn Sie der Ansicht sind, dass die
-          Verarbeitung der Sie betreffenden personenbezogenen Daten gegen die Vorgaben der DSGVO verstößt.
-        </li>
-      </ul>
-      <p style="margin-top: 0.75rem;">
-        Da lokal gespeicherte App-Daten ausschließlich auf Ihrem Gerät liegen und wir keinen Zugriff darauf
-        haben, können Sie diese Daten jederzeit selbst einsehen, bearbeiten und löschen.
-      </p>
-      <p style="margin-top: 0.75rem;">
-        Für Anfragen zu den von Google bzw. Apple erhobenen Diagnosedaten (Android Vitals bzw.
-        Apple-Analysedaten) wenden Sie sich bitte an uns unter der oben genannten E-Mail-Adresse.
-      </p>
-      <p style="margin-top: 0.75rem;">
-        Zuständige Aufsichtsbehörde:<br>
-        <a href="https://www.bfdi.bund.de" target="_blank" rel="noopener noreferrer">
-          Bundesbeauftragter für den Datenschutz und die Informationsfreiheit (BfDI)
-        </a><br>
-        Graurheindorfer Str. 153, 53117 Bonn
-      </p>
+    <section id="rechte">
+      <h2>Ihre Rechte</h2>
+      <p>Sie haben nach Maßgabe der gesetzlichen Vorgaben das Recht auf Auskunft (Art. 15 DSGVO), Berichtigung (Art. 16), Löschung (Art. 17), Einschränkung der Verarbeitung (Art. 18), Datenübertragbarkeit (Art. 20) und auf Widerruf erteilter Einwilligungen mit Wirkung für die Zukunft (Art. 7 Abs. 3).</p>
+      <p><strong>Widerspruchsrecht (Art. 21 DSGVO): Sie können aus Gründen, die sich aus Ihrer besonderen Situation ergeben, jederzeit gegen die Verarbeitung Ihrer Daten widersprechen, die auf Art. 6 Abs. 1 lit. e oder f DSGVO beruht. Gegen eine Verarbeitung zu Zwecken der Direktwerbung können Sie jederzeit ohne Begründung widersprechen.</strong></p>
+      <p>Sie haben außerdem das Recht, sich bei einer Datenschutz-Aufsichtsbehörde zu beschweren, insbesondere an Ihrem Wohnort, an Ihrem Arbeitsplatz oder am Ort des mutmaßlichen Verstoßes.</p>
+      <p>Auf die Daten auf Ihrem Gerät haben wir keinen Zugriff; diese können Sie selbst einsehen, ändern und löschen.</p>
     </section>
 
-    <section id="m15">
-      <h2>Änderung und Aktualisierung</h2>
-      <p>
-        Wir bitten Sie, sich regelmäßig über den Inhalt unserer Datenschutzerklärung zu informieren. Wir
-        passen die Datenschutzerklärung an, sobald die Änderungen der von uns durchgeführten
-        Datenverarbeitungen dies erforderlich machen. Wir informieren Sie, sobald durch die Änderungen eine
-        Mitwirkungshandlung Ihrerseits (z. B. Einwilligung) oder eine sonstige individuelle Benachrichtigung
-        erforderlich wird.
-      </p>
-      <p>
-        Sofern wir in dieser Datenschutzerklärung Adressen und Kontaktinformationen von Unternehmen und
-        Organisationen angeben, bitten wir zu beachten, dass die Adressen sich über die Zeit ändern können
-        und bitten die Angaben vor Kontaktaufnahme zu prüfen.
-      </p>
-    </section>
-
-    <section id="ext_lin">
-      <h2>Externe Links</h2>
-      <p>
-        Diese App und diese Website enthalten Links zu externen Diensten. Durch das Öffnen dieser Links
-        verlassen Sie die App bzw. diese Website; wir haben keine Kontrolle über die Inhalte oder Datenschutzpraktiken dieser Dienste und übernehmen
-        dafür keine Verantwortung. Wir empfehlen, die Datenschutzerklärung jeder externen Website zu lesen,
-        die Sie besuchen.
-      </p>
+    <section id="aenderungen">
+      <h2>Änderungen und externe Links</h2>
+      <p>Wir passen diese Datenschutzerklärung an, sobald Änderungen der Datenverarbeitung dies erfordern. Ist dafür Ihre Mitwirkung nötig, etwa eine Einwilligung, informieren wir Sie.</p>
+      <p>App und Website enthalten Links zu externen Angeboten, etwa zu Programmanbietern, einem Erklärvideo auf YouTube und unserem Impressum. Dort gelten die Datenschutzhinweise des jeweiligen Anbieters.</p>
     </section>
 
     <footer>
       <p>
-        <a href="https://dein-impressum.de/meilenmeer" target="_blank" rel="noopener noreferrer">Impressum</a>
+        <a href="https://dein-impressum.de/meilenmeer" target="_blank" rel="noopener noreferrer" style="color: var(--accent-mid); text-decoration: underline;">Impressum</a> &nbsp;·&nbsp;
+        <a href="haftungsausschluss.html" style="color: var(--accent-mid); text-decoration: underline;">Haftungsausschluss</a> &nbsp;·&nbsp;
+        <a href="nutzungsbedingungen.html" style="color: var(--accent-mid); text-decoration: underline;">Nutzungsbedingungen</a>
       </p>
       <p class="seal">
         <a href="https://datenschutz-generator.de/" title="Rechtstext von Dr. Schwenke - für weitere Informationen bitte anklicken." target="_blank" rel="noopener noreferrer nofollow">
           Zu Teilen erstellt mit kostenlosem Datenschutz-Generator.de von Dr. Thomas Schwenke
         </a>
       </p>
-      <p style="margin-top: 0.75rem;">Stand: 11. September 2026 &nbsp;·&nbsp; Rechtsraum: Deutschland</p>
+      <p style="margin-top: 0.75rem;">Stand: 22. Dezember 2026 &nbsp;·&nbsp; Rechtsraum: Deutschland</p>
     </footer>
 
   </div>
