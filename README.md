@@ -2,7 +2,7 @@
 
 Datenschutzerklärung, Haftungsausschluss und Nutzungsbedingungen für Android und iOS.
 
-Veröffentlicht über GitHub Pages. Stand der Texte: 29. Dezember 2026.
+**Entwurf, veröffentlicht über GitHub Pages.** Die Texte gelten erst ab dem kommenden Release. Vorher den Entwurfshinweis und `noindex` aus den drei Seiten entfernen.
 
 Die alten Seiten (`meilentracker-privacy-policy`, `meilentracker-disclaimer`) bleiben bis zum Release unverändert, danach leiten sie hierher weiter.
 
